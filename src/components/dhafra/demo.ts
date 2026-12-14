@@ -1,0 +1,68 @@
+export const demoRewardRules = { eligibleBooking: 50, verifiedAttendance: 100, startingPoints: 250 } as const;
+
+export type DemoBooking = {
+  reference: string;
+  eventId: string;
+  eventName: string;
+  activityId: string;
+  activityName: string;
+  activityEndDate: string;
+  date: string;
+  visitors: number;
+  visitorName: string;
+  email: string;
+  visitorType: 'Spectator';
+  status: 'Confirmed demo' | 'Cancelled demo';
+  rewardEligible: boolean;
+  attendanceVerified: boolean;
+  createdAt: string;
+};
+export type PassTransaction = { id: string; label: string; points: number; bookingReference: string; kind: 'booking' | 'attendance' | 'reversal' };
+export type DemoData = {
+  saved: string[];
+  itinerary: boolean;
+  bookings: DemoBooking[];
+  interests: string[];
+  transactions: PassTransaction[];
+};
+export type BookingInput = Omit<DemoBooking, 'reference' | 'status' | 'attendanceVerified' | 'createdAt'>;
+export const emptyDemoData: DemoData = { saved: [], itinerary: false, bookings: [], interests: [], transactions: [] };
+export const demoPoints = (data: Pick<DemoData, 'transactions'>) => demoRewardRules.startingPoints + data.transactions.reduce((sum, transaction) => sum + transaction.points, 0);
+
+export function createBookingReference(existing: string[], year: number, random: () => number) {
+  let reference = '';
+  do reference = `DFE-${year}-${String(Math.floor(random() * 1_000_000)).padStart(6, '0')}`;
+  while (existing.includes(reference));
+  return reference;
+}
+export function makeDemoBooking(input: BookingInput, existing: DemoBooking[], now: Date, random: () => number): DemoBooking {
+  return { ...input, reference: createBookingReference(existing.map((booking) => booking.reference), now.getUTCFullYear(), random), status: 'Confirmed demo', attendanceVerified: false, createdAt: now.toISOString() };
+}
+export function addDemoBooking(data: DemoData, booking: DemoBooking): DemoData {
+  const transactions = booking.rewardEligible ? [...data.transactions, { id: `booking-${booking.reference}`, label: `Eligible demo booking · ${booking.activityName}`, points: demoRewardRules.eligibleBooking, bookingReference: booking.reference, kind: 'booking' as const }] : data.transactions;
+  return { ...data, bookings: [booking, ...data.bookings], transactions };
+}
+export function cancelDemoBooking(data: DemoData, reference: string): DemoData {
+  const booking = data.bookings.find((item) => item.reference === reference);
+  if (!booking || booking.status === 'Cancelled demo') return data;
+  const reversals = data.transactions.filter((item) => item.bookingReference === reference && item.points > 0).filter((item) => !data.transactions.some((existing) => existing.id === `reversal-${item.id}`)).map((item): PassTransaction => ({ id: `reversal-${item.id}`, label: `Reversed demo reward · ${booking.activityName}`, points: -item.points, bookingReference: reference, kind: 'reversal' }));
+  return { ...data, bookings: data.bookings.map((item) => item.reference === reference ? { ...item, status: 'Cancelled demo' } : item), transactions: [...data.transactions, ...reversals] };
+}
+export function verifyDemoAttendance(data: DemoData, reference: string): DemoData {
+  const booking = data.bookings.find((item) => item.reference === reference);
+  if (!booking || booking.status === 'Cancelled demo' || booking.attendanceVerified || !booking.rewardEligible) return data;
+  return { ...data, bookings: data.bookings.map((item) => item.reference === reference ? { ...item, attendanceVerified: true } : item), transactions: [...data.transactions, { id: `attendance-${reference}`, label: `Simulated verified attendance · ${booking.activityName}`, points: demoRewardRules.verifiedAttendance, bookingReference: reference, kind: 'attendance' }] };
+}
+export function readDemoData(raw: string | null): DemoData {
+  if (!raw) return emptyDemoData;
+  try {
+    const value = JSON.parse(raw) as Partial<DemoData>;
+    return {
+      saved: Array.isArray(value.saved) ? value.saved.filter((item): item is string => typeof item === 'string') : [],
+      itinerary: value.itinerary === true,
+      bookings: Array.isArray(value.bookings) ? value.bookings as DemoBooking[] : [],
+      interests: Array.isArray(value.interests) ? value.interests.filter((item): item is string => typeof item === 'string') : [],
+      transactions: Array.isArray(value.transactions) ? value.transactions as PassTransaction[] : [],
+    };
+  } catch { return emptyDemoData; }
+}
