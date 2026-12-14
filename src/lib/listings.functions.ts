@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
-import type { ListingRow } from '@/components/dhafra/catalog-store';
+import type { ListingRow, ListingValue } from '@/components/dhafra/catalog-store';
 
 /** Public read of admin-managed catalogue changes. Visitors need inactive rows too, to hide removed seed listings. */
 export const getListings = createServerFn({ method: 'GET' }).handler(async (): Promise<ListingRow[]> => {
@@ -12,5 +12,5 @@ export const getListings = createServerFn({ method: 'GET' }).handler(async (): P
   });
   const { data, error } = await client.from('listings').select('kind,id,data,active').order('updated_at', { ascending: true }).limit(1000);
   if (error) { console.error('listings read failed', error.message); return []; }
-  return (data ?? []).map((row) => ({ kind: row.kind, id: row.id, data: (row.data ?? {}) as Record<string, unknown>, active: row.active }));
+  return (data ?? []).map((row) => ({ kind: row.kind, id: row.id, data: (row.data ?? {}) as Record<string, ListingValue>, active: row.active }));
 });

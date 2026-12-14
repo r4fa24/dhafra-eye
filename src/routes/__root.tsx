@@ -12,7 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Header, Footer, DemoProvider, ClientReady } from "../components/dhafra/shared";
-import { LanguageProvider } from "../components/dhafra/i18n";
+import { LanguageProvider, setRenderLang } from "../components/dhafra/i18n";
+import { getLangPreference } from "../lib/lang.functions";
 import { applyListings } from "../components/dhafra/catalog-store";
 import { getListings } from "../lib/listings.functions";
 import { queryOptions } from "@tanstack/react-query";
@@ -85,6 +86,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   beforeLoad: async ({ context }) => {
     const rows = await context.queryClient.ensureQueryData(listingsQuery).catch(() => []);
     applyListings(rows);
+    const lang = await context.queryClient.ensureQueryData({ queryKey: ["lang-preference"], queryFn: () => getLangPreference(), staleTime: Infinity }).catch(() => "en" as const);
+    if (typeof window === "undefined") setRenderLang(lang);
+    return { lang };
   },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
@@ -118,8 +122,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { lang } = Route.useRouteContext();
   return (
-    <html lang="en">
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <head>
         <HeadContent />
       </head>
@@ -132,13 +137,13 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, lang } = Route.useRouteContext();
   const isAdmin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <LanguageProvider><DemoProvider>{isAdmin ? <Outlet /> : <><Header /><Outlet /><Footer /></>}<ClientReady /></DemoProvider></LanguageProvider>
+      <LanguageProvider initialLang={lang}><DemoProvider>{isAdmin ? <Outlet /> : <><Header /><Outlet /><Footer /></>}<ClientReady /></DemoProvider></LanguageProvider>
     </QueryClientProvider>
   );
 }

@@ -47,7 +47,7 @@ export function UaePassDialog({ onClose, onSuccess, title }: { onClose: () => vo
     <h2 id="uae-title">{title ?? t('Sign in with UAE Pass')}</h2>
     <p>{t('Enter your mobile number to continue.')}</p>
     <form className="uae-form" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
-      <label>{t('Country code')}<select value={code} onChange={(event) => setCode(event.target.value)} dir="ltr">{countryCodes.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+      <label>{t('Country code')}<select value={code} onChange={(event) => setCode(event.target.value)} dir="ltr">{countryCodes.map((item) => <option key={item} value={item}>{t(item)}</option>)}</select></label>
       <label>{t('Mobile number')}<input inputMode="numeric" autoComplete="tel-national" dir="ltr" value={mobile} onChange={(event) => setMobile(event.target.value)} placeholder="50 123 4567" /></label>
       {mobile && !valid && <small className="form-error">{t('Enter a mobile number of 7 to 12 digits.')}</small>}
       <button className="button primary" type="submit" disabled={!valid || busy}>{busy ? <Loader2 className="spin" size={16} /> : <LogIn size={16} />}{busy ? t('Signing in…') : t('Continue')}</button>

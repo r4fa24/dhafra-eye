@@ -4,7 +4,8 @@ import { events, getEventStatus, type EventItem } from './events-data';
 import { registerArabic } from './i18n';
 
 export type ListingKind = 'destination' | 'attraction' | 'business' | 'event';
-export type ListingRow = { kind: string; id: string; data: Record<string, unknown>; active: boolean };
+export type ListingValue = string | number | boolean | null;
+export type ListingRow = { kind: string; id: string; data: Record<string, ListingValue>; active: boolean };
 /** Editable fields an administrator can set. Arabic fields sit beside their English source. */
 export type ListingData = {
   name?: string; nameAr?: string; description?: string; descriptionAr?: string; category?: string; location?: string; locationAr?: string;
@@ -17,7 +18,7 @@ const base = { destinations: clone(destinations), attractions: clone(attractions
 export const seedCatalog = () => base;
 
 const str = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : undefined);
-export function readListingData(raw: Record<string, unknown>): ListingData {
+export function readListingData(raw: Record<string, ListingValue>): ListingData {
   const out: ListingData = {};
   for (const key of ['name', 'nameAr', 'description', 'descriptionAr', 'category', 'location', 'locationAr', 'image', 'destinationId', 'phone', 'contactName', 'website', 'hours', 'hoursAr', 'date', 'startDate', 'endDate'] as const) {
     const value = str(raw[key]);
@@ -76,7 +77,8 @@ export function applyListings(rows: ListingRow[]) {
     } else if (row.kind === 'event') {
       const index = nextEvents.findIndex((item) => item.id === row.id);
       if (!row.active) { if (index >= 0) nextEvents.splice(index, 1); continue; }
-      const extra: Partial<EventItem> = { ...common(data) };
+      const { category: _category, ...shared } = common(data);
+      const extra: Partial<EventItem> = { ...shared, ...(data.category ? { category: [data.category] } : {}) };
       if (data.date) extra.date = data.date;
       if (data.startDate) extra.startDate = data.startDate;
       if (data.endDate) extra.endDate = data.endDate;

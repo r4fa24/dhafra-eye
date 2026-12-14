@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { trackEvent } from '../components/dhafra/analytics';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { t, useLang } from '../components/dhafra/i18n';
 import { pageHead } from '../components/dhafra/data';
@@ -15,5 +17,6 @@ export const Route = createFileRoute('/events_/$id')({
 function EventPage() { useLang();
   const { id } = Route.useLoaderData();
   const item = getEventById(id);
+  useEffect(() => { trackEvent('event_view', 'event', id); }, [id]);
   return item ? <EventDetail item={item} /> : null;
 }

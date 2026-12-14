@@ -1,3 +1,4 @@
+import { isArabic, t } from './i18n';
 import festivalPhoto from '../../assets/liwa-festival.asset.json';
 import { images } from './data';
 
@@ -221,7 +222,7 @@ export function activityDateOptions(activity: EventActivity) {
   return dates;
 }
 export const TBA_DATE = 'tba';
-export const formatActivityDate = (iso: string) => iso === TBA_DATE ? 'Date to be announced' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+export const formatActivityDate = (iso: string) => iso === TBA_DATE ? t('Date to be announced') : new Intl.DateTimeFormat(isArabic() ? 'ar-AE-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 
 /** Every event and listed activity is demo-bookable: verified dates that have not passed, or a labelled TBA slot for seasonal events. Past editions offer nothing. */
 export type BookingOption = { activity: EventActivity; dates: string[]; registration: boolean };

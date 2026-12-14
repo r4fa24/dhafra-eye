@@ -11,6 +11,8 @@ let currentLang: Lang = 'en';
 export function registerArabic(en: string | undefined | null, ar: string | undefined | null) {
   if (en && ar) runtime[en] = ar;
 }
+/** Sets the language used while rendering on the server for this request. */
+export function setRenderLang(lang: Lang) { currentLang = lang; }
 /** Translate an English source string into the active language. Falls back to English. */
 export function t(en: string | null | undefined, vars?: Record<string, string | number>): string {
   if (en === null || en === undefined) return '';
@@ -22,15 +24,18 @@ export const isArabic = () => currentLang === 'ar';
 export const formatNumber = (value: number) => new Intl.NumberFormat(currentLang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-AE').format(value);
 
 const LangContext = createContext<{ lang: Lang; setLang: (lang: Lang) => void }>({ lang: 'en', setLang: () => {} });
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
+export function LanguageProvider({ children, initialLang = 'en' }: { children: ReactNode; initialLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
   currentLang = lang;
-  useEffect(() => { const saved = window.localStorage.getItem(STORAGE_KEY); if (saved === 'ar') setLangState('ar'); }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
-  const setLang = (next: Lang) => { window.localStorage.setItem(STORAGE_KEY, next); setLangState(next); };
+  const setLang = (next: Lang) => {
+    window.localStorage.setItem(STORAGE_KEY, next);
+    document.cookie = `dhafra-lang=${next}; path=/; max-age=31536000; SameSite=None; Secure`;
+    setLangState(next);
+  };
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
 }
 /** Subscribe a component to language changes; returns the active language. */

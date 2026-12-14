@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as DhafraAiRouteImport } from './routes/dhafra-ai'
+import { Route as DhafraLensRouteImport } from './routes/dhafra-lens'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as MyDhafraRouteImport } from './routes/my-dhafra'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminContentRouteImport } from './routes/admin.content'
 import { Route as EventsIdRouteImport } from './routes/events_.$id'
 import { Route as ExploreIdRouteImport } from './routes/explore_.$id'
+import { Route as ApiPublicListingImageRouteImport } from './routes/api/public/listing-image'
 import { Route as EventsIdActivitiesActivityIdRouteImport } from './routes/events_.$id_.activities.$activityId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,9 +29,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin-login',
+  path: '/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DhafraAiRoute = DhafraAiRouteImport.update({
   id: '/dhafra-ai',
   path: '/dhafra-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DhafraLensRoute = DhafraLensRouteImport.update({
+  id: '/dhafra-lens',
+  path: '/dhafra-lens',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -43,6 +64,16 @@ const MyDhafraRoute = MyDhafraRouteImport.update({
   path: '/my-dhafra',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminContentRoute = AdminContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => AdminRoute,
+} as any)
 const EventsIdRoute = EventsIdRouteImport.update({
   id: '/events_/$id',
   path: '/events/$id',
@@ -51,6 +82,11 @@ const EventsIdRoute = EventsIdRouteImport.update({
 const ExploreIdRoute = ExploreIdRouteImport.update({
   id: '/explore_/$id',
   path: '/explore/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicListingImageRoute = ApiPublicListingImageRouteImport.update({
+  id: '/api/public/listing-image',
+  path: '/api/public/listing-image',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsIdActivitiesActivityIdRoute =
@@ -62,76 +98,114 @@ const EventsIdActivitiesActivityIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
   '/dhafra-ai': typeof DhafraAiRoute
+  '/dhafra-lens': typeof DhafraLensRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
   '/my-dhafra': typeof MyDhafraRoute
+  '/admin/content': typeof AdminContentRoute
   '/events/$id': typeof EventsIdRoute
   '/explore/$id': typeof ExploreIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/api/public/listing-image': typeof ApiPublicListingImageRoute
   '/events/$id/activities/$activityId': typeof EventsIdActivitiesActivityIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin-login': typeof AdminLoginRoute
   '/dhafra-ai': typeof DhafraAiRoute
+  '/dhafra-lens': typeof DhafraLensRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
   '/my-dhafra': typeof MyDhafraRoute
+  '/admin/content': typeof AdminContentRoute
   '/events/$id': typeof EventsIdRoute
   '/explore/$id': typeof ExploreIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/api/public/listing-image': typeof ApiPublicListingImageRoute
   '/events/$id/activities/$activityId': typeof EventsIdActivitiesActivityIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
   '/dhafra-ai': typeof DhafraAiRoute
+  '/dhafra-lens': typeof DhafraLensRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
   '/my-dhafra': typeof MyDhafraRoute
+  '/admin/content': typeof AdminContentRoute
   '/events_/$id': typeof EventsIdRoute
   '/explore_/$id': typeof ExploreIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/api/public/listing-image': typeof ApiPublicListingImageRoute
   '/events_/$id_/activities/$activityId': typeof EventsIdActivitiesActivityIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
+    | '/admin-login'
     | '/dhafra-ai'
+    | '/dhafra-lens'
     | '/events'
     | '/explore'
     | '/my-dhafra'
+    | '/admin/content'
     | '/events/$id'
     | '/explore/$id'
+    | '/admin/'
+    | '/api/public/listing-image'
     | '/events/$id/activities/$activityId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin-login'
     | '/dhafra-ai'
+    | '/dhafra-lens'
     | '/events'
     | '/explore'
     | '/my-dhafra'
+    | '/admin/content'
     | '/events/$id'
     | '/explore/$id'
+    | '/admin'
+    | '/api/public/listing-image'
     | '/events/$id/activities/$activityId'
   id:
     | '__root__'
     | '/'
+    | '/admin'
+    | '/admin-login'
     | '/dhafra-ai'
+    | '/dhafra-lens'
     | '/events'
     | '/explore'
     | '/my-dhafra'
+    | '/admin/content'
     | '/events_/$id'
     | '/explore_/$id'
+    | '/admin/'
+    | '/api/public/listing-image'
     | '/events_/$id_/activities/$activityId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
   DhafraAiRoute: typeof DhafraAiRoute
+  DhafraLensRoute: typeof DhafraLensRoute
   EventsRoute: typeof EventsRoute
   ExploreRoute: typeof ExploreRoute
   MyDhafraRoute: typeof MyDhafraRoute
   EventsIdRoute: typeof EventsIdRoute
   ExploreIdRoute: typeof ExploreIdRoute
+  ApiPublicListingImageRoute: typeof ApiPublicListingImageRoute
   EventsIdActivitiesActivityIdRoute: typeof EventsIdActivitiesActivityIdRoute
 }
 
@@ -144,11 +218,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-login': {
+      id: '/admin-login'
+      path: '/admin-login'
+      fullPath: '/admin-login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dhafra-ai': {
       id: '/dhafra-ai'
       path: '/dhafra-ai'
       fullPath: '/dhafra-ai'
       preLoaderRoute: typeof DhafraAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dhafra-lens': {
+      id: '/dhafra-lens'
+      path: '/dhafra-lens'
+      fullPath: '/dhafra-lens'
+      preLoaderRoute: typeof DhafraLensRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -172,6 +267,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MyDhafraRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/content': {
+      id: '/admin/content'
+      path: '/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminContentRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/events_/$id': {
       id: '/events_/$id'
       path: '/events/$id'
@@ -186,6 +295,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExploreIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/listing-image': {
+      id: '/api/public/listing-image'
+      path: '/api/public/listing-image'
+      fullPath: '/api/public/listing-image'
+      preLoaderRoute: typeof ApiPublicListingImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events_/$id_/activities/$activityId': {
       id: '/events_/$id_/activities/$activityId'
       path: '/events/$id/activities/$activityId'
@@ -196,14 +312,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminContentRoute: typeof AdminContentRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminContentRoute: AdminContentRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
   DhafraAiRoute: DhafraAiRoute,
+  DhafraLensRoute: DhafraLensRoute,
   EventsRoute: EventsRoute,
   ExploreRoute: ExploreRoute,
   MyDhafraRoute: MyDhafraRoute,
   EventsIdRoute: EventsIdRoute,
   ExploreIdRoute: ExploreIdRoute,
+  ApiPublicListingImageRoute: ApiPublicListingImageRoute,
   EventsIdActivitiesActivityIdRoute: EventsIdActivitiesActivityIdRoute,
 }
 export const routeTree = rootRouteImport

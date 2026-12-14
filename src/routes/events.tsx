@@ -19,7 +19,7 @@ function Group({ title, eyebrow, items }: { title: string; eyebrow: string; item
 }
 
 function Chips({ label, options, value, onPick }: { label: string; options: readonly string[]; value: string; onPick: (v: string) => void }) { useLang();
-  return <div className="filter-group"><span className="filter-label">{label}</span><div className="filter-chips">{['All', ...options].map((option) => <button key={option} aria-pressed={value === option} className={value === option ? 'selected' : ''} onClick={() => onPick(option)}>{option}</button>)}</div></div>;
+  return <div className="filter-group"><span className="filter-label">{t(label)}</span><div className="filter-chips">{['All', ...options].map((option) => <button key={option} aria-pressed={value === option} className={value === option ? 'selected' : ''} onClick={() => onPick(option)}>{t(option)}</button>)}</div></div>;
 }
 
 function Events() { useLang();

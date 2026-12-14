@@ -11,12 +11,12 @@ import { trackEvent } from './analytics';
 import type { BookingInput, DemoBooking } from './demo';
 
 type Stage = 'review' | 'processing' | 'done';
-const methods = [{ id: 'wallet', label: t('Dhafra demo wallet'), note: t('Fictional balance for this preview') }, { id: 'card', label: t('Demo card •••• 0000'), note: t('Fictional card — no details requested') }] as const;
+const methods = [{ id: 'wallet', label: 'Dhafra demo wallet', note: 'Fictional balance for this preview' }, { id: 'card', label: 'Demo card •••• 0000', note: 'Fictional card — no details requested' }] as const;
 const lineDate = (line: CheckoutLine, plan: TripPlan) => line.item.date ?? plan.days[line.dayIndex]?.date ?? null;
 
 function LineRow({ line, plan, value }: { line: CheckoutLine; plan: TripPlan; value: string }) { useLang();
   const date = lineDate(line, plan);
-  return <li className="checkout-line"><div><strong>{t(line.item.name)}</strong><small>Day {line.dayIndex + 1} · {date ? formatActivityDate(date) : t('Flexible date')} · {t(line.item.period)}</small></div><span className="checkout-qty">× {line.quantity}</span><span className="checkout-amount">{value}</span></li>;
+  return <li className="checkout-line"><div><strong>{t(line.item.name)}</strong><small>Day {line.dayIndex + 1} · {date ? formatActivityDate(date) : t('Flexible date')} · {t(line.item.period)}</small></div><span className="checkout-qty">× {line.quantity}</span><span className="checkout-amount">{t(value)}</span></li>;
 }
 
 export function CheckoutView({ plan, onBack, onComplete }: { plan: TripPlan; onBack: () => void; onComplete: (plan: TripPlan) => void }) { useLang();
