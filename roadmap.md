@@ -1,12 +1,8 @@
-# DHAFRA EYE — final consolidated implementation
-- [x] Preserve the homepage source exactly; avoid changes to its sections, layout or imagery
-- [x] Verify and update destination-specific attraction content; remove unverified places
-- [x] Add distinct, subject-appropriate imagery across attraction cards
-- [x] Use clean product language and one exact global footer disclaimer
-- [x] Shorten booking flows; support free/unknown-price and estimated paid bookings
-- [x] Add featured illustrative Khalas Corner business and preserve WhatsApp composer
-- [x] Separate youth profiles with icon avatars and no contact actions
-- [x] Build catalogue-grounded natural-language trip planning and visual itineraries
-- [x] Support itinerary edits, budget recalculation and persistent saved trips
-- [x] Connect itinerary approvals to booking/payment, tickets and My Dhafra
-- [x] Add focused rule tests and verify navigation and key flows end to end
+# Roadmap — Bilingual, Dhafra Lens & Administration
+- [ ] Arabic/English switcher, RTL layout, remembered choice, translated UI + catalogue
+- [ ] Visitor UAE Pass-style mobile sign-in → "Rafa" across app and Dhafra Pass
+- [ ] Dhafra Lens: upload/camera, AI recognition with confirm/unknown, Mezairaa Fort, AR/EN narration controls
+- [ ] Admin login (separate, server-checked access code) + dashboard with labelled sample analytics, date filters
+- [ ] Admin content management (businesses, destinations/attractions, events) synced to visitor pages via Cloud
+- [ ] Visitor activity recorded to Cloud and shown separately from sample data
+- [ ] Tests + browser validation

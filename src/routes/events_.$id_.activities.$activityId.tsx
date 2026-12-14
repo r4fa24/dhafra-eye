@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import { t, useLang } from '../components/dhafra/i18n';
 import { pageHead } from '../components/dhafra/data';
 import { getActivityById, getEventById } from '../components/dhafra/events-data';
 import { ActivityDetail } from '../components/dhafra/events';
@@ -8,15 +9,15 @@ export const Route = createFileRoute('/events_/$id_/activities/$activityId')({
     const event = getEventById(params.id);
     const activity = event && getActivityById(event, params.activityId);
     if (!event || !activity) throw notFound();
-    return { eventId: event.id, activityId: activity.id, title: `${activity.name} · ${event.name}` };
+    return { eventId: event.id, activityId: activity.id, title: `${t(activity.name)} · ${t(event.name)}` };
   },
-  head: ({ loaderData }) => pageHead(loaderData?.title || 'Event activity', 'Dates, audience and participation information for an Al Dhafra event activity.'),
+  head: ({ loaderData }) => pageHead(loaderData?.title || t('Event activity'), t('Dates, audience and participation information for an Al Dhafra event activity.')),
   component: ActivityPage,
-  notFoundComponent: () => <main className="container inner-page"><h1>Activity not found</h1><p>Please return to Events to discover more.</p></main>,
-  errorComponent: () => <main className="container inner-page"><h1>This activity could not be loaded</h1></main>,
+  notFoundComponent: () => <main className="container inner-page"><h1>{t('Activity not found')}</h1><p>{t('Please return to Events to discover more.')}</p></main>,
+  errorComponent: () => <main className="container inner-page"><h1>{t('This activity could not be loaded')}</h1></main>,
 });
 
-function ActivityPage() {
+function ActivityPage() { useLang();
   const { eventId, activityId } = Route.useLoaderData();
   const event = getEventById(eventId);
   const activity = event && getActivityById(event, activityId);

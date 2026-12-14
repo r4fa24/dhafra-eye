@@ -5,7 +5,7 @@ import { conciergeIntentSchema } from './planner';
 import { attractions, businessProfiles } from './discovery-data';
 import { events } from './events-data';
 
-const inputSchema = z.object({ message: z.string().trim().min(1).max(1200), planSummary: z.string().max(12000) });
+const inputSchema = z.object({ message: z.string().trim().min(1).max(1200), planSummary: z.string().max(12000), lang: z.enum(['en', 'ar']).default('en') });
 const responseSchema = {
   type: 'object', additionalProperties: false,
   properties: {
@@ -33,7 +33,7 @@ export const interpretConcierge = createServerFn({ method: 'POST' })
 Extract arrival/departure as ISO dates, inclusive trip days, adults, children, budget in AED, accommodation area, interests, pace and party. Infer the next sensible year when a date omits it. Use null for unknown values; never repeatedly ask for supplied information.
 When an itinerary exists, edit it rather than restarting for cheaper days, relaxed pacing, more local businesses, restaurants, activity replacement or less festival time. Identify the relevant day and exact activity where possible. Use action=search for catalogue/business questions such as Khalas Corner, and action=plan for a new trip.
 Use only these interest tokens where applicable: festivals, heritage, desert, coast, islands, wildlife, dates, local-businesses, food, water-sports, family, relaxed. Regions must be chosen from: liwa, madinat-zayed, mirfa, sir-bani-yas, delma, ghayathi, ruwais. List only regions the visitor explicitly names; the app adds practical neighbouring areas for multi-day variety. A Liwa Festival mention means the festival is one part of a wider Al Dhafra trip, not the whole trip; add the festivals interest and do not assume Liwa is the only area.
-Never invent attractions, operators, prices, opening hours, availability or transport. The application, not you, calculates prices and performs bookings. Keep response to one warm, concise sentence describing the action. Do not output an itinerary or markdown.
+Never invent attractions, operators, prices, opening hours, availability or transport. The application, not you, calculates prices and performs bookings. Keep response to one warm, concise sentence describing the action, written in ${data.lang === 'ar' ? 'natural Modern Standard Arabic' : 'English'}. The visitor may write in Arabic or English; understand both. Do not output an itinerary or markdown.
 EXISTING APPLICATION CATALOGUE:\n${catalogue}`;
     try {
       const stream = await streamResponse({

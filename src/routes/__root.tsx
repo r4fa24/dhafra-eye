@@ -12,6 +12,13 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Header, Footer, DemoProvider, ClientReady } from "../components/dhafra/shared";
+import { LanguageProvider } from "../components/dhafra/i18n";
+import { applyListings } from "../components/dhafra/catalog-store";
+import { getListings } from "../lib/listings.functions";
+import { queryOptions } from "@tanstack/react-query";
+import { useRouterState } from "@tanstack/react-router";
+
+export const listingsQuery = queryOptions({ queryKey: ["listings"], queryFn: () => getListings(), staleTime: 30_000 });
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -75,6 +82,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: async ({ context }) => {
+    const rows = await context.queryClient.ensureQueryData(listingsQuery).catch(() => []);
+    applyListings(rows);
+  },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -97,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -122,11 +133,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isAdmin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <DemoProvider><Header /><Outlet /><Footer /><ClientReady /></DemoProvider>
+      <LanguageProvider><DemoProvider>{isAdmin ? <Outlet /> : <><Header /><Outlet /><Footer /></>}<ClientReady /></DemoProvider></LanguageProvider>
     </QueryClientProvider>
   );
 }

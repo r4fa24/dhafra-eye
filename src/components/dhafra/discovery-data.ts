@@ -107,7 +107,7 @@ export const attractions: Record<string, Attraction[]> = {
   ],
 };
 
-export type Business = Listing & { verified: boolean; products: string[]; contactName: string; phone: string; phoneSimulated: boolean; website?: string; sourceNote: string; featured?: boolean; estimatedSpendAED?: number };
+export type Business = Listing & { verified: boolean; products: string[]; contactName: string; phone: string; phoneSimulated: boolean; website?: string; sourceNote: string; featured?: boolean; estimatedSpendAED?: number; hours?: string };
 export const businessProfiles: Business[] = [
   { id: 'ghanayem-farm', name: 'Ghanayem Farm', location: 'Liwa', category: 'Farms & dates', image: images.dates, verified: true, description: 'A family-driven organic farm in Liwa growing premium figs and dates, recognised at the Liwa Date Festival.', products: ['Organic fresh figs', 'Dates', 'Freeze-dried figs and dates', 'UAE delivery'], contactName: 'Owner name not publicly listed', phone: '+971 50 792 0666', phoneSimulated: false, website: 'https://ghanayem.ae', sourceNote: 'Details from the business’s own public website. Not a DHAFRA EYE partner.' },
   { id: 'liwa-dates', name: 'Liwa Dates', location: 'Liwa City', category: 'Food producers', image: images.dates, verified: true, description: 'Established in Liwa City in 2006 as an Emirati-owned factory supporting local date producers.', products: ['Packed dates', 'Date spreads and syrups', 'Date-based snacks', 'Packing services for farmers'], contactName: 'Manager name not publicly listed', phone: 'See official website', phoneSimulated: false, website: 'https://liwadates.com', sourceNote: 'Details from the company’s own public website. Not a DHAFRA EYE partner.' },
