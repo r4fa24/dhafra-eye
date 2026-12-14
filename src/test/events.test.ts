@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { bookingOptions, events, filterEvents, getEventStatus, getEventById, TBA_DATE } from '../components/dhafra/events-data';
 import { addDemoBooking, cancelDemoBooking, createBookingReference, demoPoints, emptyDemoData, makeDemoBooking, readDemoData, verifyDemoAttendance, type BookingInput } from '../components/dhafra/demo';
 
-const input: BookingInput = { eventId: 'liwa-international-festival-2027', eventName: 'Liwa International Festival 2027', activityId: 'nitro-circus', activityName: 'Nitro Circus', activityEndDate: '2026-12-20', date: '2026-12-19', visitors: 2, visitorName: 'Test Visitor', email: 't@example.com', visitorType: 'Spectator', rewardEligible: true };
+const input: BookingInput = { eventId: 'liwa-international-festival-2027', eventName: 'Liwa International Festival 2027', activityId: 'nitro-circus', activityName: 'Nitro Circus', activityEndDate: '2026-12-20', date: '2026-12-19', visitors: 2, visitorName: 'Test Visitor', email: 't@example.com', visitorType: 'Spectator', rewardEligible: true, totalAED: null, priceEstimated: false, paymentStatus: 'Not collected' };
 
 describe('Event catalogue rules', () => {
   it('calculates status from verified dates', () => {
@@ -50,6 +50,13 @@ describe('Demo bookings and rewards', () => {
     const b = makeDemoBooking({ ...input, rewardEligible: false }, [], new Date(), () => 0.2);
     const d = verifyDemoAttendance(addDemoBooking(emptyDemoData, b), b.reference);
     expect(demoPoints(d)).toBe(250);
+  });
+  it('preserves an estimated paid amount and keeps free bookings free', () => {
+    const paid = makeDemoBooking({ ...input, rewardEligible: false, totalAED: 500, priceEstimated: true, paymentStatus: 'Paid' }, [], new Date('2026-12-14T10:00:00Z'), () => 0.4);
+    const free = makeDemoBooking({ ...input, rewardEligible: false, totalAED: 0, paymentStatus: 'Free' }, [], new Date('2026-12-14T10:00:00Z'), () => 0.5);
+    expect(paid).toMatchObject({ totalAED: 500, priceEstimated: true, paymentStatus: 'Paid' });
+    expect(free).toMatchObject({ totalAED: 0, paymentStatus: 'Free' });
+    expect(demoPoints(addDemoBooking(addDemoBooking(emptyDemoData, paid), free))).toBe(250);
   });
   it('restores persisted data and tolerates corrupt storage', () => {
     const b = makeDemoBooking(input, [], new Date(), () => 0.3);

@@ -29,7 +29,6 @@ function Events() {
   const set = (key: 'category' | 'status' | 'audience', value: string) => navigate({ to: '.', search: (prev) => ({ ...prev, [key]: value === 'All' ? undefined : value }) });
   return <main className="container inner-page">
     <PageIntro eyebrow="COME TOGETHER. MAKE MEMORIES." title="A region worth celebrating.">Festivals, heritage and seasonal moments across Al Dhafra — and every reason to return.</PageIntro>
-    <p className="notice">Event dates and links follow verified information. “Dates to be announced” means no date is confirmed. Bookings, tickets, attendance and points on this site are demonstrations only.</p>
     <div className="event-filters">
       <label className="search-field"><Search size={19} /><input aria-label="Search events" placeholder="Search events, activities or locations…" value={q} onChange={(e) => navigate({ to: '.', search: (prev) => ({ ...prev, q: e.target.value || undefined }) })} /></label>
       <Chips label="Category" options={eventCategories} value={category} onPick={(v) => set('category', v)} />

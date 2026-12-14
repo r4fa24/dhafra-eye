@@ -1,7 +1,12 @@
-# DHAFRA EYE — revised implementation
-- [x] Destination pages with individual attraction/experience cards (7 destinations)
-- [x] Liwa Festival photo on its event card only
-- [x] Demo booking/registration for every event and activity; remove wrong Nitro standalone link
-- [x] Businesses: real/demo profiles with simulated WhatsApp composer
-- [x] Youth & community profiles (no messaging)
-- [x] Mock UAE Pass login in My Dhafra
+# DHAFRA EYE — final consolidated implementation
+- [x] Preserve the homepage source exactly; avoid changes to its sections, layout or imagery
+- [x] Verify and update destination-specific attraction content; remove unverified places
+- [x] Add distinct, subject-appropriate imagery across attraction cards
+- [x] Use clean product language and one exact global footer disclaimer
+- [x] Shorten booking flows; support free/unknown-price and estimated paid bookings
+- [x] Add featured illustrative Khalas Corner business and preserve WhatsApp composer
+- [x] Separate youth profiles with icon avatars and no contact actions
+- [x] Build catalogue-grounded natural-language trip planning and visual itineraries
+- [x] Support itinerary edits, budget recalculation and persistent saved trips
+- [x] Connect itinerary approvals to booking/payment, tickets and My Dhafra
+- [x] Add focused rule tests and verify navigation and key flows end to end

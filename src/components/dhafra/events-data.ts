@@ -89,7 +89,7 @@ export const events: EventItem[] = [
         watch: 'Spectators.',
         participate: 'Authorised performers only. Visitor competition or performance registration is not available.',
         age: 'Event-specific age restrictions and ticket conditions apply. Check the official ticketing information.',
-        access: 'Official tickets are available through Platinumlist. A separate simulated spectator booking is available for demonstration only.',
+        access: 'Nitro Circus is optional and separately ticketed. Check the official festival ticketing information for current conditions.',
         audiences: ['Events to Watch', 'Visitor Experiences'], demoBookable: true, rewardEligible: true,
       }),
       liwaActivity('liwa-sign-climb-challenge', 'Liwa Sign Climb Challenge', '19 December 2026', '2026-12-19', '2026-12-19', { audiences: ['Events to Watch', 'Activities to Participate In'] }),
@@ -221,7 +221,7 @@ export function activityDateOptions(activity: EventActivity) {
   return dates;
 }
 export const TBA_DATE = 'tba';
-export const formatActivityDate = (iso: string) => iso === TBA_DATE ? 'Date to be announced · demo' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+export const formatActivityDate = (iso: string) => iso === TBA_DATE ? 'Date to be announced' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 
 /** Every event and listed activity is demo-bookable: verified dates that have not passed, or a labelled TBA slot for seasonal events. Past editions offer nothing. */
 export type BookingOption = { activity: EventActivity; dates: string[]; registration: boolean };
