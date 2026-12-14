@@ -38,3 +38,6 @@ use the editor.
 - Event catalogue lives in src/components/dhafra/events-data.ts as typed data; statuses are computed from dates, seasonal/TBA entries stay 'seasonal'. Why: verified facts stay editable in one place.
 - Demo bookings, interests and Pass transactions live in DemoProvider, persisted to localStorage (key dhafra-eye-demo-v1) with pure reducers in demo.ts covered by tests. Why: survives refresh without implying accounts.
 - Activity pages use events_.$id_.activities.$activityId.tsx so they are not nested under the event page. Why: event page has no Outlet.
+- Destination attractions, business and youth profiles live in src/components/dhafra/discovery-data.ts; explore_.$id resolves destination/business/youth by id. Why: one detail route, typed data.
+- bookingOptions() in events-data.ts decides what every event can demo-book (non-past verified dates, TBA registration for seasonal). Why: one tested rule for all booking buttons.
+- Mock UAE Pass state is a display name in localStorage (uae-pass.tsx), separate from DemoProvider. Why: no real auth.

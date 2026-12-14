@@ -1,3 +1,4 @@
+import festivalPhoto from '../../assets/liwa-festival.asset.json';
 import { images } from './data';
 
 export const eventCategories = ['Festivals & Heritage', 'Motorsport & Sports', 'Agriculture & Dates', 'Coastal & Water Sports', 'Culture & Exhibitions', 'Family & Community'] as const;
@@ -66,7 +67,7 @@ export const events: EventItem[] = [
     name: 'Liwa International Festival 2027',
     location: 'Liwa desert, near Tal Moreeb',
     category: ['Festivals & Heritage', 'Motorsport & Sports', 'Family & Community'],
-    image: images.liwa,
+    image: festivalPhoto.url,
     description: 'A major winter desert festival celebrating motorsport, Emirati heritage, family experiences and outdoor entertainment. The festival features a new Heritage Village, a reimagined Liwa Village and the debut of Nitro Circus.',
     date: '11 December 2026 – 2 January 2027',
     startDate: '2026-12-11', endDate: '2027-01-02', status: 'happening', featured: true,
@@ -74,13 +75,12 @@ export const events: EventItem[] = [
     watch: 'Spectator opportunities vary by activity. Check the relevant activity information.',
     participate: 'Competition and activity participation is subject to each organiser’s requirements. Spectator access does not confer eligibility.',
     age: 'No festival-wide age restriction has been supplied. Check activity-specific conditions.',
-    ticketing: 'Liwa Village and Nitro Circus have separate official ticket links. Do not assume other activities require or share those tickets.',
+    ticketing: 'Liwa Village has a separate official ticket link. Nitro Circus is an optional, separately ticketed experience; check the official festival website. Do not assume other activities share those tickets.',
     audiences: ['Family-Friendly', 'Events to Watch', 'Activities to Participate In', 'Cultural Experiences', 'Visitor Experiences'],
     audienceLabels: ['Families', 'Spectators / Viewers', 'Tourists & Visitors', 'Heritage Enthusiasts', 'Eligible Participants'],
     officialLinks: [
       { label: 'Official festival website', url: 'https://liwainternationalfestival.ae' },
       { label: 'Liwa Village tickets', url: 'https://liwavillage.ae' },
-      { label: 'Nitro Circus tickets', url: 'https://platinumlist.ae' },
     ],
     activities: [
       liwaActivity('falcon-race', 'Falcon Race', '14–16 December 2026', '2026-12-14', '2026-12-16', { watch: 'Spectators where public access is permitted.', participate: 'Eligible competitors under organiser rules.', audiences: ['Events to Watch', 'Activities to Participate In', 'Cultural Experiences'] }),
@@ -90,7 +90,7 @@ export const events: EventItem[] = [
         participate: 'Authorised performers only. Visitor competition or performance registration is not available.',
         age: 'Event-specific age restrictions and ticket conditions apply. Check the official ticketing information.',
         access: 'Official tickets are available through Platinumlist. A separate simulated spectator booking is available for demonstration only.',
-        audiences: ['Events to Watch', 'Visitor Experiences'], officialUrl: 'https://platinumlist.ae', demoBookable: true, rewardEligible: true,
+        audiences: ['Events to Watch', 'Visitor Experiences'], demoBookable: true, rewardEligible: true,
       }),
       liwaActivity('liwa-sign-climb-challenge', 'Liwa Sign Climb Challenge', '19 December 2026', '2026-12-19', '2026-12-19', { audiences: ['Events to Watch', 'Activities to Participate In'] }),
       liwaActivity('cycling-race', 'Cycling Race', '21 December 2026', '2026-12-21', '2026-12-21', { audiences: ['Events to Watch', 'Activities to Participate In'] }),
@@ -220,4 +220,16 @@ export function activityDateOptions(activity: EventActivity) {
   }
   return dates;
 }
-export const formatActivityDate = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+export const TBA_DATE = 'tba';
+export const formatActivityDate = (iso: string) => iso === TBA_DATE ? 'Date to be announced · demo' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+
+/** Every event and listed activity is demo-bookable: verified dates that have not passed, or a labelled TBA slot for seasonal events. Past editions offer nothing. */
+export type BookingOption = { activity: EventActivity; dates: string[]; registration: boolean };
+export function bookingOptions(event: EventItem, onDate = new Date().toISOString().slice(0, 10)): BookingOption[] {
+  if (event.status === 'seasonal') {
+    const activity: EventActivity = { id: 'registration', name: 'Visitor registration', date: 'Dates to be announced', startDate: '', endDate: '', watch: event.watch, participate: event.participate, age: event.age, access: event.ticketing, audiences: event.audiences };
+    return [{ activity, dates: [TBA_DATE], registration: true }];
+  }
+  const list = event.activities?.length ? event.activities : event.startDate && event.endDate ? [{ id: 'general-visit', name: 'General visit', date: event.date, startDate: event.startDate, endDate: event.endDate, watch: event.watch, participate: event.participate, age: event.age, access: event.ticketing, audiences: event.audiences } as EventActivity] : [];
+  return list.map((activity) => ({ activity, dates: activityDateOptions(activity).filter((d) => d >= onDate), registration: false })).filter((o) => o.dates.length > 0);
+}

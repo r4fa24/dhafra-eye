@@ -14,11 +14,5 @@ export const destinations: Listing[] = [
  { id:'ghayathi',name:'Ghayathi Oasis',location:'Ghayathi',category:'Attractions & experiences',image:images.dates,description:'A quieter side of the region, with agricultural landscapes and local community life.' },
  { id:'ruwais',name:'Ruwais Waterfront',location:'Ruwais',category:'Islands & beaches',image:images.coast,description:'Discover the western coast, its community spaces and a different perspective on Al Dhafra.' },
 ];
-export const businesses: Listing[] = [
- { id:'oasis-dates',name:'Oasis Date Farm',location:'Liwa',category:'Farms & dates',image:images.dates,description:'A simulated family date-farm profile showcasing the region’s agricultural traditions. Not a real partner or verified business.',demo:true },
- { id:'palm-table',name:'The Palm Table',location:'Madinat Zayed',category:'Restaurants & cafés',image:images.heritage,description:'An illustrative local café profile celebrating regional flavours and hospitality. Not a real partner.',demo:true },
- { id:'woven-stories',name:'Woven Stories Studio',location:'Ghayathi',category:'Artisans & crafts',image:images.heritage,description:'A simulated craft studio sharing palm-weaving traditions. Not a verified business or partner.',demo:true },
- { id:'coast-guide',name:'Coastal Discovery',location:'Al Mirfa',category:'Local experiences',image:images.coast,description:'A simulated local experience provider. No real services or bookings are connected.',demo:true },
-];
 export function filterListings(items: Listing[], q: string, category: string) { return items.filter(item => (!category || category === 'All' || item.category === category) && `${item.name} ${item.location} ${item.category}`.toLowerCase().includes(q.toLowerCase())); }
 export const pageHead = (title: string, description: string) => ({ meta: [{title:`${title} | DHAFRA EYE`},{name:'description',content:description},{property:'og:title',content:`${title} | DHAFRA EYE`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}] });

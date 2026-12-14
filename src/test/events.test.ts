@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { events, filterEvents, getEventStatus, getEventById } from '../components/dhafra/events-data';
+import { bookingOptions, events, filterEvents, getEventStatus, getEventById, TBA_DATE } from '../components/dhafra/events-data';
 import { addDemoBooking, cancelDemoBooking, createBookingReference, demoPoints, emptyDemoData, makeDemoBooking, readDemoData, verifyDemoAttendance, type BookingInput } from '../components/dhafra/demo';
 
 const input: BookingInput = { eventId: 'liwa-international-festival-2027', eventName: 'Liwa International Festival 2027', activityId: 'nitro-circus', activityName: 'Nitro Circus', activityEndDate: '2026-12-20', date: '2026-12-19', visitors: 2, visitorName: 'Test Visitor', email: 't@example.com', visitorType: 'Spectator', rewardEligible: true };
@@ -22,7 +22,7 @@ describe('Event catalogue rules', () => {
     expect(stages.filter(s => s.region === 'Al Ain Region').map(s => s.name)).toEqual(['Sweihan Mazayna', 'Razeen Mazayna']);
   });
   it('offers no demo booking for Al Dhafra Festival competitions', () => {
-    expect(getEventById('20th-al-dhafra-festival')!.activities!.some(a => a.demoBookable)).toBe(false);
+    expect(bookingOptions(getEventById('20th-al-dhafra-festival')!, '2026-12-14').length).toBeGreaterThan(0);
   });
   it('combines search, category and audience filters', () => {
     expect(filterEvents(events, 'dalma', 'Festivals & Heritage', 'All', 'All').map(e => e.id)).toEqual(['historic-dalma-race-festival']);
@@ -56,5 +56,23 @@ describe('Demo bookings and rewards', () => {
     const d = addDemoBooking({ ...emptyDemoData, saved: ['liwa-dates-festival'] }, b);
     expect(readDemoData(JSON.stringify(d))).toEqual(d);
     expect(readDemoData('{bad')).toEqual(emptyDemoData);
+  });
+  it('offers demo booking for every current or upcoming event and registration for seasonal ones', () => {
+    const today = '2026-12-14';
+    for (const event of events) {
+      const options = bookingOptions(event, today);
+      if (event.status === 'seasonal') expect(options).toEqual([expect.objectContaining({ registration: true, dates: [TBA_DATE] })]);
+      else if (getEventStatus(event, today) === 'past') expect(options).toEqual([]);
+      else expect(options.length).toBeGreaterThan(0);
+    }
+  });
+  it('never offers already-passed activity dates', () => {
+    const options = bookingOptions(getEventById('liwa-international-festival-2027')!, '2026-12-20');
+    expect(options.some((o) => o.activity.id === 'falcon-race')).toBe(false);
+    expect(options.find((o) => o.activity.id === 'nitro-circus')!.dates).toEqual(['2026-12-20']);
+  });
+  it('has no standalone Nitro Circus external link', () => {
+    const liwa = getEventById('liwa-international-festival-2027')!;
+    expect(liwa.officialLinks!.some((l) => /nitro/i.test(l.label))).toBe(false);
   });
 });

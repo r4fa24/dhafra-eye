@@ -11,7 +11,7 @@ export type DemoBooking = {
   visitors: number;
   visitorName: string;
   email: string;
-  visitorType: 'Spectator';
+  visitorType: 'Spectator' | 'Visitor registration';
   status: 'Confirmed demo' | 'Cancelled demo';
   rewardEligible: boolean;
   attendanceVerified: boolean;
