@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { Link, useHydrated } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Compass, Home, MapPin, Sparkles, UserRound, X, Check, Leaf, Waves, Sun, Heart } from 'lucide-react';
-import logo from '../../assets/dhafra-eye-logo.png.asset.json';
+import logo from '../../assets/dhafra-eye-complete-logo.png.asset.json';
 import { images, type Listing } from './data';
 const DemoContext = createContext<{saved:string[]; toggle:(id:string)=>void; itinerary:boolean; saveItinerary:()=>void}>({saved:[],toggle:()=>{},itinerary:false,saveItinerary:()=>{}});
 export function DemoProvider({children}:{children:ReactNode}) { const [saved,setSaved]=useState<string[]>([]); const [itinerary,setItinerary]=useState(false); return <DemoContext.Provider value={{saved,toggle:id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]),itinerary,saveItinerary:()=>setItinerary(true)}}>{children}</DemoContext.Provider>; }
