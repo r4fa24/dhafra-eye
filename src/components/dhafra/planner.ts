@@ -49,7 +49,7 @@ export type CatalogItem = {
   rewardEligible: boolean;
 };
 export type TripActivity = CatalogItem & { period: Period; date: string | null; costAED: number | null };
-export type TripDay = { date: string | null; title: string; destinationId: string; activities: TripActivity[]; totalAED: number };
+export type TripDay = { date: string | null; title: string; destinationId: string; activities: TripActivity[]; totalAED: number; travelNote?: string };
 export type TripPlan = {
   version: 1;
   id: string;
@@ -66,6 +66,8 @@ export type TripPlan = {
   days: TripDay[];
   totalEstimatedAED: number;
   createdAt: string;
+  confirmedAt?: string;
+  orderReference?: string;
 };
 
 const emptyIntent: ConciergeIntent = {
@@ -97,6 +99,8 @@ const regionAliases: Record<string, string> = {
   mirfa: 'mirfa', 'al mirfa': 'mirfa', 'sir bani yas': 'sir-bani-yas', 'sir-bani-yas': 'sir-bani-yas',
   delma: 'delma', dalma: 'delma', 'delma island': 'delma', ghayathi: 'ghayathi', ruwais: 'ruwais', 'al dhannah': 'ruwais',
 };
+const destinationNames: Record<string, string> = { liwa: 'Liwa', 'madinat-zayed': 'Madinat Zayed', mirfa: 'Al Mirfa', 'sir-bani-yas': 'Sir Bani Yas Island', delma: 'Delma Island', ghayathi: 'Ghayathi', ruwais: 'Ruwais & Al Dhannah' };
+export const destinationName = (id: string) => destinationNames[id] ?? 'Al Dhafra';
 const normaliseRegion = (value: string) => regionAliases[value.trim().toLowerCase()] ?? '';
 const destinationTitles: Record<string, string> = {
   liwa: 'Liwa’s desert stories', 'madinat-zayed': 'Heritage in Madinat Zayed', mirfa: 'The Al Mirfa coast',
@@ -132,6 +136,8 @@ export function fallbackIntent(message: string, hasPlan: boolean): ConciergeInte
   else if (/two[ -]day/.test(text)) intent.days = 2;
   else if (/three[ -]day/.test(text)) intent.days = 3;
   else if (/weekend/.test(text)) intent.days = 2;
+  const stay = text.match(/(?:staying|stay|based|hotel)\s+(?:in|at|near|around)\s+([a-z' -]+?)(?:[,.]|\s+(?:with|and|for|budget|from)\b|$)/);
+  if (stay?.[1]) intent.accommodation = stay[1].trim().replace(/\b\w/g, (c) => c.toUpperCase());
   if (isoDates[0]) intent.arrival = isoDates[0];
   if (isoDates[1]) intent.departure = isoDates[1];
   if (/relaxed|quiet|slow/.test(text)) intent.pace = 'relaxed';
@@ -196,7 +202,15 @@ export function getCatalog(onDate = isoDay(new Date())): CatalogItem[] {
     family: event.audiences.includes('Family-Friendly') && !event.audiences.includes('Adult-Only'), startDate: option.activity.startDate,
     endDate: option.activity.endDate, rewardEligible: option.activity.rewardEligible === true,
   })));
-  return [...attractionItems, ...businessItems, ...eventItems];
+  const eventArea = (location: string) => location.toLowerCase().includes('liwa') ? 'liwa' : location.toLowerCase().includes('mirfa') ? 'mirfa' : 'madinat-zayed';
+  // Festival-wide visit for multi-activity events with verified dates (general entry, price not supplied).
+  const festivalVisits = events.filter((event) => event.activities?.length && event.status !== 'seasonal' && event.startDate && event.endDate && event.endDate >= onDate).map((event): CatalogItem => ({
+    key: `event:${event.id}:festival-visit`, sourceType: 'event', sourceId: event.id, destinationId: eventArea(event.location), eventName: event.name,
+    name: `${event.name} — festival visit`, description: event.description, location: event.location, image: event.image, category: event.category[0] ?? 'Events',
+    booking: 'registration', priceAED: null, priceEstimated: false, priceNote: 'General entry price not supplied; registration records your visit without payment. Separately ticketed experiences are not included.',
+    family: event.audiences.includes('Family-Friendly') && !event.audiences.includes('Adult-Only'), startDate: event.startDate, endDate: event.endDate, rewardEligible: false,
+  }));
+  return [...attractionItems, ...businessItems, ...festivalVisits, ...eventItems];
 }
 
 const periodOrder: Period[] = ['Morning', 'Afternoon', 'Evening'];
@@ -216,22 +230,38 @@ const interestScore = (item: CatalogItem, interests: string[], period: Period) =
   if (period === 'Afternoon' && /festival|souq|mall|kayak|safari|market/i.test(text)) score += 4;
   if (period === 'Evening' && /café|coffee|restaurant|heritage|beach|park/i.test(text)) score += 4;
   if (item.sourceId === 'sby-arabian-wildlife') score += 8;
+  if (interests.includes('festivals') && item.sourceType === 'event') score += period === 'Afternoon' ? 14 : 10;
   if (item.sourceId === 'khalas-corner' && interests.includes('dates')) score += 8;
   return score;
 };
-const chooseRegions = (intent: ConciergeIntent, count: number) => {
-  let regions = intent.regions.map(normaliseRegion).filter(Boolean).filter((id, index, all) => all.indexOf(id) === index);
-  if (!regions.length && intent.accommodation) regions = [normaliseRegion(intent.accommodation)].filter(Boolean);
-  if (!regions.length) {
-    if (intent.interests.some((i) => ['coast', 'islands', 'wildlife', 'water-sports'].includes(i))) regions = ['mirfa', 'ruwais', 'sir-bani-yas'];
-    else regions = ['liwa', 'madinat-zayed'];
-  }
-  const result: string[] = [];
-  for (let index = 0; index < count; index += 1) result.push(regions[index % regions.length] ?? 'liwa');
-  if (regions[0] === 'sir-bani-yas' && count > 1) result[1] = 'ruwais';
-  if (regions[0] === 'delma' && count > 1) result[1] = 'mirfa';
-  return result;
+/** Practical neighbours for multi-day variety, nearest first. Avoids long cross-region jumps. */
+export const regionNeighbours: Record<string, string[]> = {
+  liwa: ['madinat-zayed', 'ghayathi'], 'madinat-zayed': ['liwa', 'mirfa'], mirfa: ['madinat-zayed', 'ruwais'],
+  ruwais: ['sir-bani-yas', 'ghayathi', 'delma'], 'sir-bani-yas': ['ruwais', 'mirfa'], delma: ['ruwais', 'sir-bani-yas'], ghayathi: ['ruwais', 'liwa'],
 };
+/** Approximate road travel between area hubs; boat crossings noted separately. */
+const hubTravel: Record<string, string> = {
+  'liwa|madinat-zayed': 'about 50–60 min by road', 'ghayathi|liwa': 'about 1 h 45 min by road', 'madinat-zayed|mirfa': 'about 1 h 15 min by road',
+  'mirfa|ruwais': 'about 1 h 20 min by road', 'ruwais|sir-bani-yas': 'about 20 min to Jebel Dhanna, then a short boat transfer',
+  'ghayathi|ruwais': 'about 30–40 min by road', 'delma|ruwais': 'about 20 min to Jebel Dhanna, then roughly 1.5 h by ferry',
+  'delma|sir-bani-yas': 'boat and ferry connections via Jebel Dhanna', 'mirfa|sir-bani-yas': 'about 1 h 40 min to Jebel Dhanna, then a short boat transfer',
+  'ghayathi|madinat-zayed': 'about 1 h 30 min by road',
+};
+export const travelBetween = (from: string, to: string) => from === to ? null : hubTravel[[from, to].sort().join('|')] ?? 'a longer regional drive — check your route';
+export function chooseRegions(intent: Pick<ConciergeIntent, 'regions' | 'accommodation' | 'interests'>, count: number) {
+  const explicit = intent.regions.map(normaliseRegion).filter(Boolean).filter((id, index, all) => all.indexOf(id) === index);
+  const base = intent.accommodation ? normaliseRegion(intent.accommodation) : '';
+  const coastal = intent.interests.some((i) => ['coast', 'islands', 'wildlife', 'water-sports'].includes(i));
+  const anchor = base || explicit[0] || (intent.interests.includes('festivals') ? 'liwa' : coastal ? 'ruwais' : 'liwa');
+  const ordered = [...explicit];
+  if (intent.interests.includes('festivals') && !ordered.includes('liwa')) ordered.push('liwa');
+  if (!ordered.includes(anchor)) ordered.unshift(anchor);
+  // Regional diversity: fill remaining days with practical neighbours of the stay or first chosen area.
+  for (const region of [...ordered]) for (const near of regionNeighbours[region] ?? []) if (ordered.length < count && !ordered.includes(near)) ordered.push(near);
+  const result: string[] = [];
+  for (let index = 0; index < count; index += 1) result.push(ordered[index % ordered.length] ?? 'liwa');
+  return result;
+}
 
 export function buildItinerary(rawIntent: ConciergeIntent, onDate = isoDay(new Date()), now = new Date()): TripPlan {
   const intent = { ...makeEmptyIntent(), ...rawIntent };
@@ -254,7 +284,8 @@ export function buildItinerary(rawIntent: ConciergeIntent, onDate = isoDay(new D
       const ranked = eligible.sort((a, b) => interestScore(b, intent.interests, period) - interestScore(a, intent.interests, period));
       let selected = ranked[0];
       if (!selected) {
-        selected = catalog.filter((item) => !used.has(item.key) && ((intent.party === 'family' || (intent.children ?? 0) > 0) ? item.family : true))
+        const nearby = [region, ...(regionNeighbours[region] ?? [])];
+        selected = catalog.filter((item) => !used.has(item.key) && nearby.includes(item.destinationId) && ((intent.party === 'family' || (intent.children ?? 0) > 0) ? item.family : true))
           .sort((a, b) => interestScore(b, intent.interests, period) - interestScore(a, intent.interests, period))[0];
       }
       if (selected) {
@@ -262,9 +293,13 @@ export function buildItinerary(rawIntent: ConciergeIntent, onDate = isoDay(new D
         activities.push(withCost(selected, period, date, visitors));
       }
     }
-    return { date, title: destinationTitles[region] ?? 'Al Dhafra discoveries', destinationId: region, activities, totalAED: activities.reduce((sum, item) => sum + (item.costAED ?? 0), 0) };
+    const previous = dayIndex === 0 ? (intent.accommodation ? normaliseRegion(intent.accommodation) : '') : regions[dayIndex - 1]!;
+    const hop = previous ? travelBetween(previous, region) : null;
+    const travelNote = hop ? `From ${destinationName(previous)}: ${hop}. Stops within ${destinationName(region)} are usually under 30 min apart.` : `Stops within ${destinationName(region)} are usually under 30 min apart by road.`;
+    return { date, title: destinationTitles[region] ?? 'Al Dhafra discoveries', destinationId: region, travelNote, activities, totalAED: activities.reduce((sum, item) => sum + (item.costAED ?? 0), 0) };
   });
-  const primary = regions[0] === 'mirfa' || regions[0] === 'sir-bani-yas' ? 'Coast, wildlife and local flavour.' : regions[0] === 'ruwais' ? 'Community stories in Al Dhannah.' : 'Desert horizons and living heritage.';
+  const distinct = [...new Set(regions)];
+  const primary = distinct.length > 1 ? `${distinct.map(destinationName).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : regions[0] === 'mirfa' || regions[0] === 'sir-bani-yas' ? 'Coast, wildlife and local flavour.' : regions[0] === 'ruwais' ? 'Community stories in Al Dhannah.' : 'Desert horizons and living heritage.';
   return {
     version: 1, id: `trip-${now.getTime()}`, title: primary, arrival: intent.arrival, departure: intent.departure,
     adults: intent.adults ?? 1, children: intent.children ?? 0, budgetAED: intent.budgetAED,
@@ -337,6 +372,32 @@ export function applyItineraryEdit(current: TripPlan, intent: ConciergeIntent, o
     }
   }
   return recalculate(plan);
+}
+
+const reperiod = (activities: TripActivity[]) => activities.map((item, index) => ({ ...item, period: periodOrder[Math.min(index, periodOrder.length - 1)]! }));
+export function removeActivity(plan: TripPlan, dayIndex: number, activityIndex: number): TripPlan {
+  return recalculate({ ...plan, days: plan.days.map((day, index) => index === dayIndex ? { ...day, activities: reperiod(day.activities.filter((_, i) => i !== activityIndex)) } : day) });
+}
+export function moveActivity(plan: TripPlan, dayIndex: number, activityIndex: number, direction: -1 | 1): TripPlan {
+  return recalculate({ ...plan, days: plan.days.map((day, index) => {
+    const target = activityIndex + direction;
+    if (index !== dayIndex || target < 0 || target >= day.activities.length) return day;
+    const activities = [...day.activities];
+    [activities[activityIndex], activities[target]] = [activities[target]!, activities[activityIndex]!];
+    return { ...day, activities: reperiod(activities) };
+  }) });
+}
+
+export type CheckoutLine = { item: TripActivity; dayIndex: number; quantity: number; unitAED: number | null; subtotalAED: number | null };
+/** Splits a confirmed itinerary into paid tickets, free/registration passes, items needing price confirmation and pay-on-site estimates. */
+export function buildCheckout(plan: TripPlan) {
+  const quantity = totalVisitors(plan);
+  const lines = plan.days.flatMap((day, dayIndex) => day.activities.map((item): CheckoutLine => ({ item, dayIndex, quantity, unitAED: item.priceAED, subtotalAED: item.priceAED === null ? null : item.priceAED * quantity })));
+  const paid = lines.filter((line) => line.item.booking === 'payment' && (line.unitAED ?? 0) > 0);
+  const free = lines.filter((line) => line.item.booking !== 'payment' && line.item.booking !== 'unavailable' && line.item.sourceType !== 'business' && (line.unitAED === 0 || line.item.booking === 'registration'));
+  const needsConfirmation = lines.filter((line) => line.unitAED === null && line.item.booking !== 'registration');
+  const onSite = lines.filter((line) => line.item.sourceType === 'business' && (line.unitAED ?? 0) > 0);
+  return { quantity, paid, free, needsConfirmation, onSite, totalAED: paid.reduce((sum, line) => sum + (line.subtotalAED ?? 0), 0), estimated: paid.some((line) => line.item.priceEstimated) };
 }
 
 export function searchCatalog(query: string, onDate = isoDay(new Date())) {

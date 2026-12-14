@@ -41,3 +41,4 @@ use the editor.
 - Destination attractions, business and youth profiles live in src/components/dhafra/discovery-data.ts; explore_.$id resolves destination/business/youth by id. Why: one detail route, typed data.
 - bookingOptions() in events-data.ts decides what every event can demo-book (non-past verified dates, TBA registration for seasonal). Why: one tested rule for all booking buttons.
 - Mock UAE Pass state is a display name in localStorage (uae-pass.tsx), separate from DemoProvider. Why: no real auth.
+- Itinerary checkout lives in src/components/dhafra/checkout.tsx; buildCheckout/chooseRegions/move/remove are pure in planner.ts with tests. Why: payment totals and regional variety are business rules.

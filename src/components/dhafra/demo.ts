@@ -22,6 +22,8 @@ export type DemoBooking = {
   totalAED: number | null;
   priceEstimated: boolean;
   paymentStatus: PaymentStatus;
+  orderReference?: string;
+  timeSlot?: string;
 };
 export type PassTransaction = { id: string; label: string; points: number; bookingReference: string; kind: 'booking' | 'attendance' | 'reversal' };
 export type DemoData = {
@@ -44,6 +46,13 @@ export function createBookingReference(existing: string[], year: number, random:
 }
 export function makeDemoBooking(input: BookingInput, existing: DemoBooking[], now: Date, random: () => number): DemoBooking {
   return { ...input, reference: createBookingReference(existing.map((booking) => booking.reference), now.getUTCFullYear(), random), status: 'Confirmed demo', attendanceVerified: false, createdAt: now.toISOString() };
+}
+/** Creates several bookings with unique references, all sharing one order reference. */
+export function makeOrderBookings(inputs: BookingInput[], existing: DemoBooking[], now: Date, random: () => number) {
+  const orderReference = createBookingReference(existing.map((booking) => booking.orderReference ?? '').filter(Boolean), now.getUTCFullYear(), random).replace('DFE-', 'ORD-');
+  const created: DemoBooking[] = [];
+  for (const input of inputs) created.push(makeDemoBooking({ ...input, orderReference }, [...existing, ...created], now, random));
+  return { orderReference, bookings: created };
 }
 export function addDemoBooking(data: DemoData, booking: DemoBooking): DemoData {
   const transactions = booking.rewardEligible ? [...data.transactions, { id: `booking-${booking.reference}`, label: `Eligible booking · ${booking.activityName}`, points: demoRewardRules.eligibleBooking, bookingReference: booking.reference, kind: 'booking' as const }] : data.transactions;

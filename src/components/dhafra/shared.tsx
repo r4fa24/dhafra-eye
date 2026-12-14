@@ -3,7 +3,7 @@ import { Link, useHydrated } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Compass, Home, MapPin, Sparkles, UserRound } from 'lucide-react';
 import logo from '../../assets/dhafra-eye-complete-logo.png.asset.json';
 import { images, type Listing } from './data';
-import { addDemoBooking, cancelDemoBooking, demoPoints, demoRewardRules, emptyDemoData, makeDemoBooking, readDemoData, verifyDemoAttendance, type BookingInput, type DemoBooking, type DemoData, type PassTransaction } from './demo';
+import { addDemoBooking, cancelDemoBooking, makeOrderBookings, demoPoints, demoRewardRules, emptyDemoData, makeDemoBooking, readDemoData, verifyDemoAttendance, type BookingInput, type DemoBooking, type DemoData, type PassTransaction } from './demo';
 import type { TripPlan } from './planner';
 
 type DemoValue = {
@@ -18,10 +18,11 @@ type DemoValue = {
   transactions: PassTransaction[];
   points: number;
   createBooking: (input: BookingInput) => DemoBooking;
+  createOrder: (inputs: BookingInput[]) => { orderReference: string; bookings: DemoBooking[] };
   cancelBooking: (ref: string) => void;
   verifyAttendance: (ref: string) => void;
 };
-const DemoContext = createContext<DemoValue>({ saved: [], toggle: () => {}, itinerary: false, trip: null, saveItinerary: () => {}, bookings: [], interests: [], toggleInterest: () => {}, transactions: [], points: demoRewardRules.startingPoints, createBooking: () => { throw new Error('No demo provider'); }, cancelBooking: () => {}, verifyAttendance: () => {} });
+const DemoContext = createContext<DemoValue>({ saved: [], toggle: () => {}, itinerary: false, trip: null, saveItinerary: () => {}, bookings: [], interests: [], toggleInterest: () => {}, transactions: [], points: demoRewardRules.startingPoints, createBooking: () => { throw new Error('No demo provider'); }, createOrder: () => { throw new Error('No demo provider'); }, cancelBooking: () => {}, verifyAttendance: () => {} });
 const STORAGE_KEY = 'dhafra-eye-demo-v1';
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<DemoData>(emptyDemoData);
@@ -32,6 +33,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     const booking = makeDemoBooking(input, data.bookings, new Date(), Math.random);
     setData((current) => addDemoBooking(current, booking));
     return booking;
+  };
+  const createOrder = (inputs: BookingInput[]) => {
+    const order = makeOrderBookings(inputs, data.bookings, new Date(), Math.random);
+    setData((current) => order.bookings.reduceRight((next, booking) => addDemoBooking(next, booking), current));
+    return order;
   };
   return <DemoContext.Provider value={{
     saved: data.saved,
@@ -45,6 +51,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     transactions: data.transactions,
     points: demoPoints(data),
     createBooking,
+    createOrder,
     cancelBooking: (reference) => setData((current) => cancelDemoBooking(current, reference)),
     verifyAttendance: (reference) => setData((current) => verifyDemoAttendance(current, reference)),
   }}>{children}</DemoContext.Provider>;
