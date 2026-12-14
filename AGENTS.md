@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep reusable discovery data and presentation in src/components/dhafra; routes compose these for a consistent editorial experience.
+- DemoProvider owns session-only sample saves and itineraries; do not imply persistence or real accounts without adding Cloud-backed storage.
+- Discovery searches, categories, tabs and view modes use validated URL search state so navigation retains context.
+- Region map uses react-zoom-pan-pinch behind a lazy ClientOnly boundary for safe SSR and anchored touch/wheel navigation.
+- Dhafra AI is an explicitly labelled deterministic sample conversation; do not imply live AI without integrating the Gateway server-side.

@@ -10,33 +10,113 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DhafraAiRouteImport } from './routes/dhafra-ai'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as MyDhafraRouteImport } from './routes/my-dhafra'
+import { Route as EventsIdRouteImport } from './routes/events.$id'
+import { Route as ExploreIdRouteImport } from './routes/explore.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DhafraAiRoute = DhafraAiRouteImport.update({
+  id: '/dhafra-ai',
+  path: '/dhafra-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyDhafraRoute = MyDhafraRouteImport.update({
+  id: '/my-dhafra',
+  path: '/my-dhafra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsIdRoute = EventsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => EventsRoute,
+} as any)
+const ExploreIdRoute = ExploreIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ExploreRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dhafra-ai': typeof DhafraAiRoute
+  '/events': typeof EventsRouteWithChildren
+  '/explore': typeof ExploreRouteWithChildren
+  '/my-dhafra': typeof MyDhafraRoute
+  '/events/$id': typeof EventsIdRoute
+  '/explore/$id': typeof ExploreIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dhafra-ai': typeof DhafraAiRoute
+  '/events': typeof EventsRouteWithChildren
+  '/explore': typeof ExploreRouteWithChildren
+  '/my-dhafra': typeof MyDhafraRoute
+  '/events/$id': typeof EventsIdRoute
+  '/explore/$id': typeof ExploreIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dhafra-ai': typeof DhafraAiRoute
+  '/events': typeof EventsRouteWithChildren
+  '/explore': typeof ExploreRouteWithChildren
+  '/my-dhafra': typeof MyDhafraRoute
+  '/events/$id': typeof EventsIdRoute
+  '/explore/$id': typeof ExploreIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dhafra-ai'
+    | '/events'
+    | '/explore'
+    | '/my-dhafra'
+    | '/events/$id'
+    | '/explore/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dhafra-ai'
+    | '/events'
+    | '/explore'
+    | '/my-dhafra'
+    | '/events/$id'
+    | '/explore/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/dhafra-ai'
+    | '/events'
+    | '/explore'
+    | '/my-dhafra'
+    | '/events/$id'
+    | '/explore/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DhafraAiRoute: typeof DhafraAiRoute
+  EventsRoute: typeof EventsRouteWithChildren
+  ExploreRoute: typeof ExploreRouteWithChildren
+  MyDhafraRoute: typeof MyDhafraRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +128,79 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dhafra-ai': {
+      id: '/dhafra-ai'
+      path: '/dhafra-ai'
+      fullPath: '/dhafra-ai'
+      preLoaderRoute: typeof DhafraAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-dhafra': {
+      id: '/my-dhafra'
+      path: '/my-dhafra'
+      fullPath: '/my-dhafra'
+      preLoaderRoute: typeof MyDhafraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events/$id': {
+      id: '/events/$id'
+      path: '/$id'
+      fullPath: '/events/$id'
+      preLoaderRoute: typeof EventsIdRouteImport
+      parentRoute: typeof EventsRoute
+    }
+    '/explore/$id': {
+      id: '/explore/$id'
+      path: '/$id'
+      fullPath: '/explore/$id'
+      preLoaderRoute: typeof ExploreIdRouteImport
+      parentRoute: typeof ExploreRoute
+    }
   }
 }
 
+interface EventsRouteChildren {
+  EventsIdRoute: typeof EventsIdRoute
+}
+
+const EventsRouteChildren: EventsRouteChildren = {
+  EventsIdRoute: EventsIdRoute,
+}
+
+const EventsRouteWithChildren =
+  EventsRoute._addFileChildren(EventsRouteChildren)
+
+interface ExploreRouteChildren {
+  ExploreIdRoute: typeof ExploreIdRoute
+}
+
+const ExploreRouteChildren: ExploreRouteChildren = {
+  ExploreIdRoute: ExploreIdRoute,
+}
+
+const ExploreRouteWithChildren =
+  ExploreRoute._addFileChildren(ExploreRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DhafraAiRoute: DhafraAiRoute,
+  EventsRoute: EventsRouteWithChildren,
+  ExploreRoute: ExploreRouteWithChildren,
+  MyDhafraRoute: MyDhafraRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
