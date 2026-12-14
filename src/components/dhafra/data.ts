@@ -14,11 +14,6 @@ export const destinations: Listing[] = [
  { id:'ghayathi',name:'Ghayathi Oasis',location:'Ghayathi',category:'Attractions & experiences',image:images.dates,description:'A quieter side of the region, with agricultural landscapes and local community life.' },
  { id:'ruwais',name:'Ruwais Waterfront',location:'Ruwais',category:'Islands & beaches',image:images.coast,description:'Discover the western coast, its community spaces and a different perspective on Al Dhafra.' },
 ];
-export const events: Listing[] = [
- { id:'dates-gathering',name:'A celebration of dates',location:'Liwa',category:'Culture & heritage',date:'18–20 December · illustrative',image:images.dates,description:'A sample celebration of date-growing traditions, local flavours and the people behind the harvest. This is an illustrative event, not a confirmed festival listing.',demo:true },
- { id:'desert-weekend',name:'Under the desert stars',location:'Liwa',category:'Adventure',date:'26–27 December · illustrative',image:images.liwa,description:'A demonstration desert weekend of dune discovery and stargazing. Dates, admission and availability are not verified.',demo:true },
- { id:'coastal-weekend',name:'The coastal weekend',location:'Al Mirfa',category:'Family & outdoors',date:'2–3 January · illustrative',image:images.coast,description:'An illustrative family gathering by the coast. No admission or booking is offered through this demonstration.',demo:true },
-];
 export const businesses: Listing[] = [
  { id:'oasis-dates',name:'Oasis Date Farm',location:'Liwa',category:'Farms & dates',image:images.dates,description:'A simulated family date-farm profile showcasing the region’s agricultural traditions. Not a real partner or verified business.',demo:true },
  { id:'palm-table',name:'The Palm Table',location:'Madinat Zayed',category:'Restaurants & cafés',image:images.heritage,description:'An illustrative local café profile celebrating regional flavours and hospitality. Not a real partner.',demo:true },

@@ -31,7 +31,10 @@ use the editor.
 
 ## Project architecture
 - Keep reusable discovery data and presentation in src/components/dhafra; routes compose these for a consistent editorial experience.
-- DemoProvider owns session-only sample saves and itineraries; do not imply persistence or real accounts without adding Cloud-backed storage.
+- DemoProvider owns browser-local sample saves, itineraries, demo bookings and Pass activity; do not imply real accounts without Cloud-backed storage.
 - Discovery searches, categories, tabs and view modes use validated URL search state so navigation retains context.
 - Region map uses react-zoom-pan-pinch behind a lazy ClientOnly boundary for safe SSR and anchored touch/wheel navigation.
 - Dhafra AI is an explicitly labelled deterministic sample conversation; do not imply live AI without integrating the Gateway server-side.
+- Event catalogue lives in src/components/dhafra/events-data.ts as typed data; statuses are computed from dates, seasonal/TBA entries stay 'seasonal'. Why: verified facts stay editable in one place.
+- Demo bookings, interests and Pass transactions live in DemoProvider, persisted to localStorage (key dhafra-eye-demo-v1) with pure reducers in demo.ts covered by tests. Why: survives refresh without implying accounts.
+- Activity pages use events_.$id_.activities.$activityId.tsx so they are not nested under the event page. Why: event page has no Outlet.
