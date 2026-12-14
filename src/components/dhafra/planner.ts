@@ -208,7 +208,7 @@ export function getCatalog(onDate = isoDay(new Date())): CatalogItem[] {
     key: `event:${event.id}:festival-visit`, sourceType: 'event', sourceId: event.id, destinationId: eventArea(event.location), eventName: event.name,
     name: `${event.name} — festival visit`, description: event.description, location: event.location, image: event.image, category: event.category[0] ?? 'Events',
     booking: 'registration', priceAED: null, priceEstimated: false, priceNote: 'General entry price not supplied; registration records your visit without payment. Separately ticketed experiences are not included.',
-    family: event.audiences.includes('Family-Friendly') && !event.audiences.includes('Adult-Only'), startDate: event.startDate, endDate: event.endDate, rewardEligible: false,
+    family: event.audiences.includes('Family-Friendly') && !event.audiences.includes('Adult-Only'), startDate: event.startDate!, endDate: event.endDate!, rewardEligible: false,
   }));
   return [...attractionItems, ...businessItems, ...festivalVisits, ...eventItems];
 }
