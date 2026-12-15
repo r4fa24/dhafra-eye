@@ -121,7 +121,7 @@ Keep private configuration out of source control and browser code. Administrator
 
 ## Continuing development
 
-Develop through the [Lovable project](https://lovable.dev/projects/e958055f-d665-4ed8-bba2-e99c9e7a8c23) or locally using the connected Git repository. Consult `AGENTS.md` for architecture and integration constraints and `roadmap.md` for outstanding validation work. Generated routes, database types and migration history are managed files and should not be rewritten by hand.
+Develop locally using the connected Git repository. Consult `AGENTS.md` for architecture and integration constraints and `roadmap.md` for outstanding validation work. Generated routes, database types and migration history are managed files and should not be rewritten by hand.
 
 ---
 
