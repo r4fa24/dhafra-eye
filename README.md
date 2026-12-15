@@ -4,7 +4,7 @@
 
 A bilingual discovery and travel-planning platform dedicated to **Al Dhafra, Abu Dhabi, UAE**. DHAFRA EYE brings the region’s destinations, heritage, festivals, local businesses and community stories into one editorial experience—from discovering a place to shaping a personal itinerary.
 
-**[Explore the live app](https://dhafra-eye.lovable.app)** · **[Open in Lovable](https://lovable.dev/projects/e958055f-d665-4ed8-bba2-e99c9e7a8c23)**
+
 
 ---
 
