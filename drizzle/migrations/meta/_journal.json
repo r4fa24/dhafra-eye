@@ -15,6 +15,13 @@
       "when": 1797276279221,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797664599695,
+      "tag": "0002_listings_public_read_published_only",
+      "breakpoints": true
     }
   ]
 }

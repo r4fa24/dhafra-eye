@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { updateSession, clearSession, setResponseStatus } from '@tanstack/react-start/server';
 import { z } from 'zod';
 import { adminSessionConfig, readAdmin, requireAdmin, safeEqual } from './admin.server';
+import type { ListingRow, ListingValue } from '@/components/dhafra/catalog-store';
 
 export const adminStatus = createServerFn({ method: 'GET' }).handler(async () => {
   const admin = await readAdmin();
@@ -49,6 +50,15 @@ export const saveListing = createServerFn({ method: 'POST' })
     if (error) throw new Error('Could not save listing');
     return { ok: true };
   });
+
+/** Every listing row, hidden ones included, for the content manager only. */
+export const getAdminListings = createServerFn({ method: 'GET' }).handler(async (): Promise<ListingRow[]> => {
+  await requireAdmin();
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { data, error } = await supabaseAdmin.from('listings').select('kind,id,data,active').order('updated_at', { ascending: true }).order('kind').order('id').limit(1000);
+  if (error) throw new Error('Could not load listings');
+  return (data ?? []).map((row) => ({ kind: row.kind, id: row.id, data: (row.data ?? {}) as Record<string, ListingValue>, active: row.active }));
+});
 
 const uploadSchema = z.object({ fileName: z.string().max(120), contentType: z.string().regex(/^image\/(jpeg|png|webp)$/), base64: z.string().max(11_000_000) });
 /** Stores an administrator image in private storage; visitors see it through /api/public/listing-image. */
