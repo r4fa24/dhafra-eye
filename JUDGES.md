@@ -1,196 +1,121 @@
-# DHAFRA EYE — Judge's Guide
-
-## The problem and community relevance
-
-Al Dhafra spans desert and oasis landscapes, coast, islands, communities, heritage sites and seasonal events. A visitor can need to consult separate sources to discover what is available, how experiences relate to one another, and where local businesses or community activities fit into a trip.
-
-DHAFRA EYE prototypes a connected regional discovery journey. It makes seven destination areas navigable in one bilingual application, allows visitors to turn their own interests into a multi-day plan, and gives local experiences and community stories a place alongside better-known attractions. This aligns with a community-focused Track 2 by centering visitor access, regional inclusion, local-business discovery and youth/community visibility. The intended community benefits are potential outcomes, not measured results.
-
-There is no claim of official endorsement, government deployment, formal partnership or measured economic impact.
-
-## Target users and beneficiaries
-
-- Visitors and UAE residents who want to explore beyond a single event or destination.
-- Families, heritage visitors and nature/outdoor visitors seeking relevant, practical plans.
-- Local businesses and community organizations that could benefit from clearer discovery.
-- Youth and community members whose opportunities and stories are represented in the prototype.
-- Regional stakeholders assessing a possible visitor-insights experience.
-
-The prototype includes illustrative business concepts and community profiles. Unless a source is explicitly provided in the catalogue, those entries must not be interpreted as verified organizations or real people.
-
-## Feature-by-feature walkthrough
-
-### 1. Portal selection and bilingual experience
-
-The landing page offers Visitor and Government Portal entry points. English and Arabic are available, with RTL support for Arabic. The visitor sign-in and Government sign-in are demonstration flows and do not authenticate identities through UAE PASS.
-
-### 2. Explore Al Dhafra
-
-The visitor application covers seven destinations:
-
-1. Liwa
-2. Madinat Zayed
-3. Sir Bani Yas Island
-4. Ruwais & Al Dhannah
-5. Al Mirfa
-6. Delma Island
-7. Ghayathi
-
-Visitors can browse destination detail pages, attractions and businesses, search/filter discovery data, change view mode, and use the regional map. Search and view context is carried in validated URL state. Catalogue entries distinguish named places from concept experiences where applicable; fictional business concepts are labelled as illustrative.
-
-### 3. Events and festivals
-
-The event experience presents a typed catalogue with event details and activity pages. Event status is computed from its dates, while seasonal or unconfirmed dates remain seasonal or unverified. Demo booking interactions do not establish current availability, reserve with an organizer, or grant admission.
-
-### 4. Dhafra AI itinerary planner
-
-Dhafra AI is an implemented interactive AI-assisted planner. A visitor can type a natural-language request, including trip length, dates, party size, interests, preferred regions, pace and budget. On the server, `interpretConcierge` sends the message, a bounded summary of any current trip, and the catalogue facts to the Lovable AI Gateway. It requests a validated structured response describing an action—plan, edit, search or none—and extracted intent. The current model identifier in source is `openai/gpt-6-astra`.
-
-The model interprets the request; it does not supply the catalogue's facts or directly author unchecked attractions and prices. The application uses deterministic code to:
-
-- Parse fallback details such as dates, duration, party size, budget, pace, interests and region.
-- Select catalogue activities according to destination, interest, date, time-of-day, family suitability and regional variety.
-- Build days and add approximate road/boat travel notes.
-- Recalculate known costs from stored price values and keep estimated or unknown prices distinct.
-- Apply explicit edits to an existing trip, including cheaper/relaxed changes, more local businesses, adding a restaurant, replacing an activity and reducing festival time.
-- Split checkout items into paid, free/registration, price-confirmation and pay-on-site categories.
-
-When a user asks for an existing itinerary edit, recognized explicit edits can be applied locally without restarting the trip. If the AI language service is unavailable, the local fallback can still handle basic planning/search and the conversation indicates that fallback was used. This is a working AI feature with a deterministic application layer—not a static mockup—but its quality and service availability still depend on the configured gateway and catalogue.
-
-### 5. Khalas dates / Liwa Festival vendor-finding demonstration
-
-The exact prepared Khalas/Liwa Festival question is routed to a separate, integrated demo interaction inside the existing Dhafra AI chat. Its prepared chat, search progress and response data are used rather than sending that scenario to the itinerary planner. The demonstration is not a live vendor directory. It does not establish the name of a real stall unless the supplied demo data itself provides it; any fictional business concept remains labelled as such.
-
-### 6. Dhafra Lens and audio guidance
-
-Dhafra Lens offers a prepared bilingual heritage guide for Mezairaa Fort. The user can upload an image or choose the supplied demonstration photo; the current route then displays the prepared guide. The upload is not analyzed by a general recognition model in this UI, and the “take a photo” action explains that camera capture is not active in this demo.
-
-The guide contains an English/Arabic story and browser-based speech-synthesis controls. Narration uses speech voices available on the visitor's device; Arabic playback depends on an Arabic voice being installed. The photo/guide interaction is therefore a heritage-content demonstration, not robust image recognition or production-grade audio/voice service.
-
-### 7. My Dhafra and Dhafra Pass
-
-Visitors can save discoveries, preserve a trip, view their demo bookings and review Pass activity. `DemoProvider` persists these records in browser `localStorage` under `dhafra-eye-demo-v1`. The Pass demonstrates points and attendance-related state.
-
-Checkout, booking references, QR-style tickets and reward transactions are simulated. No payment is collected, no provider is contacted, no reservation is confirmed with an operator, and a displayed ticket is not a valid real-world admission credential. Pass rewards are not live merchant redemptions.
-
-### 8. Youth and community features
-
-The discovery catalogue includes youth/community profiles and opportunities. These illustrate how local participation might be surfaced alongside trip planning; profile details are not endorsements and are not represented as verified real people or organizations.
-
-### 9. Government Portal analytics prototype
-
-The separate Government Portal has demonstration sign-in and eight sections:
-
-1. Overview
-2. Visitor Insights
-3. Destination Performance
-4. Events & Festivals
-5. Local Business Impact
-6. Youth & Community
-7. Dhafra Pass Insights
-8. AI Regional Insights
-
-Its charts, metrics, observations and recommendations use an internally consistent illustrative dataset. They are not actual government statistics, live visitor counts, verified visits or an official government analytics system. Filters and bilingual RTL/LTR presentation are implemented as part of the prototype experience.
-
-### 10. Admin and content management
-
-The Admin area includes a server-checked access-code/session flow, catalogue editing for destinations, attractions, businesses and events, and image uploads through Supabase-backed server functions. Content changes are intended to overlay seed catalogue entries. Admin dashboard sample analytics are illustrative. A separate recorded-activity view can query configured Supabase event data; those application events are not evidence of physical attendance or representative regional tourism statistics.
-
-## What genuinely works in this MVP
-
-- Visitor and Government route flows, page composition and bilingual UI.
-- Searchable destination, attraction, event and business catalogue surfaces.
-- An interactive AI intent interpretation flow connected to an application-side itinerary planner.
-- Deterministic itinerary construction, edits, catalogue search, known-cost calculations and checkout categorization.
-- The integrated prepared Khalas vendor-finding conversation.
-- A prepared Mezairaa Fort guide and browser speech-synthesis controls.
-- Browser-persisted visitor demo state for saves, trips, bookings and Pass activity.
-- Government dashboard interactions using explicitly illustrative data.
-- Admin content-management operations when the required Supabase services and secrets are configured.
-- Automated tests for deterministic business rules and routing.
-
-“Works” here refers to implemented prototype behavior. It does not imply production identity, payment, booking, merchant or government integrations.
-
-## What works through predefined demonstration paths
-
-- **Khalas vendor lookup:** the specific scenario uses prepared response data and a prepared interaction.
-- **Dhafra Lens:** the Mezairaa Fort story is prepared; a submitted photo is not generally recognized.
-- **Visitor and Government sign-in:** the flows demonstrate navigation and profile/session presentation, not real identity verification.
-- **Checkout, tickets and Pass:** the UI and state transitions are demonstrable, but transactions are local simulations.
-- **Government dashboard:** sections, filters and chart interactions are demonstrable with synthetic values.
-- **Admin analytics:** sample metrics are illustrative; recorded application events require configured data services.
-
-## AI implementation and behavior
-
-The AI call is a server-side structured-intent operation, not a browser-exposed provider key. The server prompt receives current catalogue facts and asks the language model to interpret the visitor's request. The application validates the structured result with Zod, reconciles it with local fallback intent, and executes the corresponding catalogue and planning operations.
-
-Examples:
-
-- **New trip request:** AI extracts trip intent; deterministic planner chooses matching catalogue items and builds a day-by-day plan.
-- **Explicit edit to an existing trip:** local rules recognize supported edit commands and update the current plan; the planner recalculates known costs rather than replacing the trip with a fresh one.
-- **Catalogue/business lookup:** AI may classify the request as search; the app searches its existing catalogue. The exact Khalas Festival prompt takes a separate prepared-demo path first.
-- **AI service unavailable:** fallback intent and deterministic planning/search remain available for supported patterns, and the response discloses the fallback.
-- **Unsupported or out-of-catalogue request:** the system is intended to rely on known catalogue content and must not invent real places, operators, prices, hours or availability.
-
-The exact model response and final itinerary may vary with the service; deterministic selection, edits and pricing operations are implemented in application code. The AI output is not a verified travel booking or live route plan.
-
-## User-testing observations
-
-Two pieces of qualitative feedback were relayed to the project:
-
-- A UAE resident with more than 20 years of familiarity with Abu Dhabi valued the audio guidance and suggested voice input as an accessibility improvement, particularly for older visitors.
-- A university professor appreciated how quickly the AI planner generated visit plans.
-
-These observations reinforce two design priorities: make heritage information accessible through audio and consider voice input as an additional way to express a trip request; and reduce planning effort by turning a short natural-language prompt into a useful first itinerary. This is informal feedback, not a formal study: no participant names, sample size beyond these two observations, research protocol, or measured usability outcomes are claimed.
-
-## What differentiates DHAFRA EYE
-
-- It treats Al Dhafra as a multi-destination region rather than a single attraction.
-- It links discovery, planning, events, local-business concepts, heritage and community profiles in one visitor journey.
-- It uses catalogue-grounded AI interpretation with deterministic planning and transparent pricing categories.
-- It embeds the prepared vendor-finding demonstration in the existing planner chat instead of sending visitors to a separate page.
-- It communicates demonstration boundaries instead of presenting mock tickets, fictional profiles or sample analytics as real.
-- It includes English/Arabic interface support and an audio-first heritage guide concept.
-
-## Feasibility and potential community impact
-
-The current app demonstrates a feasible web architecture: a shared catalogue, browser-based visitor experience, server-side AI gateway call, deterministic planning rules, and optional managed data/content services. A real operating service would require verified content ownership and update processes, privacy and security review, production identity and booking integrations, provider/merchant agreements where applicable, and reliable regional data governance.
-
-If those conditions were met, a connected guide could make less-prominent destinations easier to discover, help visitors build trips that include local businesses and community experiences, and give stakeholders a structured way to think about visitor engagement. These are potential impacts only; the prototype has not measured economic uplift, visitation change or community outcomes.
-
-## Technical architecture evidence
-
-- **Routes:** `src/routes/` uses TanStack file-based routing for the landing page, visitor portal, Government Portal and Admin.
-- **AI and planning:** `src/components/dhafra/planner.functions.ts` interprets natural-language intent through the Lovable AI Gateway; `planner.ts` performs deterministic catalogue, itinerary, edit and cost logic.
-- **Catalogue and demo state:** `discovery-data.ts`, `events-data.ts`, `catalog-store.ts` and `demo.ts` separate catalogue facts, event status, managed listing overlays and pure demo-state reducers.
-- **Persistence and integrations:** visitor demo data uses browser storage; Supabase server/client integrations support managed listings, storage and recorded application events when configured.
-- **Lens:** the route and components present a prepared bilingual Mezairaa Fort guide, with narration using the browser's Speech Synthesis API.
-- **Government data:** `src/data/dashboard.ts` labels its internally consistent dashboard dataset as illustrative.
-- **Validation:** Vitest/Testing Library tests cover application routing and core deterministic rules. Build and tests are useful checks, not a substitute for provider credentials or production deployment verification.
-
-## Limitations and future scope
-
-1. **Production UAE PASS:** current visitor and Government flows are demonstrations, not UAE PASS authentication.
-2. **Real bookings and payments:** connect operators, inventory, payment processing, cancellation and admission validation; current bookings/QR output are simulated.
-3. **Live merchant and Pass integration:** verify businesses, enable merchant redemption, and validate attendance/rewards with participating providers.
-4. **Broader landmark recognition and camera capture:** add reliable recognition for a verified landmark catalogue and implement real camera capture; current Lens content is a prepared Mezairaa Fort guide.
-5. **Production-grade voice:** voice input uses browser speech-recognition support where available; audio narration relies on device speech voices. Reliability, Arabic voice coverage and accessibility require device testing and further integration.
-6. **Live Government analytics:** connect governed, verified regional datasets and clearly document their sources, update frequency, privacy and definitions; current Government dashboard values are illustrative.
-7. **Operational content and community validation:** review destination details, event updates, businesses, youth opportunities, translations, accessibility and privacy with appropriate local contributors before public deployment.
-8. **Production operations:** establish monitoring, security review, data retention, support and deployment processes.
-
-## Judge demo route
-
-Run the app locally using the README instructions, then follow:
-
-1. `/` — select the Visitor Portal.
-2. `/visitor/dhafra-ai` — enter a normal itinerary request, then try the prepared Khalas/Liwa Festival question.
-3. `/visitor/explore` and `/visitor/events` — browse destinations and events.
-4. `/visitor/dhafra-lens` — choose the Mezairaa Fort demonstration path and try the audio controls.
-5. `/visitor/my-dhafra` — inspect browser-local demo activity.
-6. `/government/sign-in` and `/government` — explore the separate Government dashboard; treat its figures as illustrative.
-7. `/admin-login` — available only when the required server-side admin and data configuration is provided.
-
-## Test and implementation scope
-
-The repository includes Vitest/Testing Library tests for routing, discovery, event data, planner behavior, admin catalogue operations and sample analytics. The available suite has 56 tests across 9 files. AI provider calls, UAE PASS, live payment, production bookings, real-world recognition and official government data are not validated by these unit tests.
+# DHAFRA EYE · عين الظفرة: Judge Guide
+
+**GitHub Repository:** https://github.com/r4fa24/dhafra-eye  
+**Live Demo (working MVP):** https://dhafra-eye-r.vercel.app/  
+**Demo Video:** https://drive.google.com/file/d/13cRQw8iASuxICpABd7DSM3ZMAOoItPOL/view?usp=drivesdk
+
+Tatweer Hackathon Edition 2 · Track 2: Community · *From Visitors to Opportunity*
+
+## 1. Summary
+DHAFRA EYE is a bilingual (English/Arabic) regional platform that connects visitors with Al Dhafra's destinations, heritage, events and local providers and guides them through **Discover → Connect → Experience → Save → Return**. Visitors are the audience. Local businesses, producers, artisans, young people, event organisers and communities are the beneficiaries.
+
+**Problem:** many visitors see only a small part of Al Dhafra, and local businesses, farms, artisans, young people and initiatives miss the chance to reach them. Information is spread across separate sources.  
+**Answer:** one connected journey that spreads visitor attention across seven destinations, the region's many events and local providers.
+
+## 2. Proof it works
+This is a software project, so there is no hardware. The proof is:
+- **The live app:** https://dhafra-eye-r.vercel.app/ (open it and follow section 3).
+- **The demo video:** link at the top, recorded from the working app.
+- **The repository and its commit history,** which shows the project built up over time (see section 9).
+
+## 3. Try it in 3 minutes
+1. `/` → choose the **Visitor Portal** (sign-in is a simulated UAE Pass-style flow).
+2. **Dhafra AI** (`/visitor/dhafra-ai`): type or speak (mic button, English or Arabic) a request such as "2 days in Liwa and Sir Bani Yas, family of 4, relaxed pace". Edit the plan (cheaper, relaxed, replace an activity, move or remove) and watch costs recalculate. Try the prepared **Khalas / Liwa Festival** question. Confirm the itinerary and go through the simulated checkout.
+3. **Explore and Events** (`/visitor/explore`, `/visitor/events`): destinations, local businesses, youth profiles, the map and the festival catalogue.
+4. **Dhafra Lens** (`/visitor/dhafra-lens`): open the Mezairaa Fort guide, read the history behind the fort and play the English or Arabic audio.
+5. **My Dhafra** (`/visitor/my-dhafra`): saved items, bookings, tickets and Dhafra Pass.
+6. Switch **English ↔ Arabic** (right-to-left layout).
+7. **Government dashboard** (`/government/sign-in`, then `/government`): change the time range and visitor segment and browse the 8 sections.
+
+## 4. How it works: data flow and structure
+**Visitor app**
+- **Explore and Events** read the catalogue (seven destinations, attractions, local businesses, ten events).
+- **Dhafra AI:** the visitor types or speaks a request → a server function sends it, with a summary of the current itinerary, to the AI gateway → the gateway returns structured intent (plan, edit, search or none) → the planner builds or edits the itinerary from the catalogue and calculates costs → the visitor confirms the itinerary → simulated checkout creates bookings and tickets → they appear in My Dhafra and Dhafra Pass. If the AI service is unavailable, a built-in fallback intent keeps planning working and tells the visitor.
+- **Dhafra Lens:** tells the history and heritage story behind a monument or traditional place, in English or Arabic, with audio narration. The prototype presents the Mezairaa Fort guide.
+- **My Dhafra and Dhafra Pass:** saves, itineraries, bookings, tickets and points are stored in the browser (`localStorage`, key `dhafra-eye-demo-v1`).
+
+**Government dashboard**
+- Eight pages, each reading from one function, `getDashboard()`, with time-range and visitor-segment filters synced to the URL. Connecting real data later means replacing that single data source.
+
+
+## 5. Technical notes
+- **Stack:** React 19, TypeScript, TanStack Start and Router, Tailwind CSS v4, Radix UI, Recharts, `@lovable.dev/ai-gateway`, Supabase, Drizzle, Bun, Vite, Vitest. Hosted on Vercel.
+- **Dhafra AI:** the server function `interpretConcierge` (`planner.functions.ts`) gets structured intent from the AI gateway; `fallbackIntent` keeps basic planning working if the call fails.
+- **Planning and edits:** `planner.ts` builds the itinerary from the catalogue by region, interest and date, groups activities by time of day, and applies edits (cheaper plan, relaxed pace, add local businesses or a restaurant, replace, move, remove). `recalculate` updates costs after every change. Only known prices are counted; unknown prices are not treated as free.
+- **Voice:** browser speech recognition (English and Arabic) in Dhafra AI, with a clear message in unsupported browsers.
+- **Dhafra Lens:** presents the history and heritage story of the landmark in English and Arabic, with narration through browser speech synthesis.
+- **Run locally:**
+  ```
+  git clone https://github.com/r4fa24/dhafra-eye.git
+  cd dhafra-eye
+  bun install
+  bun run dev
+  ```
+  Open the local URL printed by Vite. AI, admin and cloud features need server-side environment configuration (see README). Secrets are not committed.
+- **Tests:** `bun run test`. Vitest and Testing Library tests cover routing, discovery, events, planner behaviour, admin catalogue and sample analytics (56 tests across 9 files). They do not cover AI calls, UAE Pass, payments or official data.
+
+## 6. Novelty (and where to see it)
+**The new part is the combination.** Individual pieces exist elsewhere, such as trip planners, event listings, audio guides and analytics dashboards. To our knowledge, none brings them together for one region with a single purpose: turning visitor attention into opportunity for local businesses, producers, artisans and young people, with a government view on top. That connected journey is the novelty.
+
+| What is new | Where to see it |
+|---|---|
+| **One connected journey for one region:** discover, plan, experience, save and return in a single bilingual platform | The whole app, from `/` through My Dhafra |
+| **Built around local benefit,** not just attractions | Explore → local businesses and youth profiles; the Khalas scenario in Dhafra AI |
+| **AI plus rules planning:** the AI interprets natural-language and spoken requests, while deterministic rules build, edit and cost the plan from the real catalogue, so plans stay grounded and don't invent places | Dhafra AI: make a plan, edit it, watch the costs change |
+| **Finding a local business from a half-memory** ("great Khalas dates, forgot the stall's name") | Dhafra AI → the prepared Khalas / Liwa Festival question |
+| **Dhafra Lens: the history behind a monument or traditional place,** told in Arabic and English with audio narration | Dhafra Lens → Mezairaa Fort |
+| **Visitor side and government side on one model,** the dashboard fed by a single data source | Government portal |
+| **Voice input,** added after tester feedback | Dhafra AI → mic button |
+
+## 7. What is real and what is simulated
+| Part | Status |
+|---|---|
+| Explore, events, map, bilingual UI | **Working** on the application's catalogue |
+| Dhafra AI planning from typed or spoken requests | **Working**: live AI interpretation with a built-in fallback if the service is unavailable |
+| Itinerary editing and cost recalculation | **Working** (deterministic rules) |
+| Voice input | **Working** in browsers with speech recognition (English and Arabic) |
+| My Dhafra (saves, bookings, tickets, Pass activity) | **Working**, stored in the browser |
+| Government dashboard (8 sections, filters) | **Working prototype**; the figures are illustrative sample data |
+| Admin area and image upload | **Working** when Supabase and server credentials are configured |
+| Khalas business-finding | **Prepared demo data**; Khalas Corner is a fictional business; 
+| Dhafra Lens (history and audio guide) | **Working for the prepared Mezairaa Fort guide**; recognising any landmark from any photo is planned |
+| Sign-in (visitor and government) | **Simulated**; not UAE Pass and not real identity verification |
+| Booking after itinerary confirmation, checkout, QR tickets | **Simulated**; nothing is booked until the visitor confirms; no payment, no operator reservation, no valid admission |
+| Dhafra Pass rewards | **Points shown; reward preview only**; no live merchant redemption |
+| Business and youth profiles | **Illustrative**, not verified partners |
+
+No partnerships, users, sales or economic impact are claimed.
+
+## 8. Real user evidence
+Two individual feedback sessions, not a formal study. Each led to a change:
+1. **UAE resident (20+ years of familiarity with Abu Dhabi):** appreciated the audio guidance and suggested voice input as an accessibility improvement, particularly for older visitors. **Learning:** voice and audio make discovery easier for visitors of different ages. **Change:** voice input was added.
+2. **University professor:** appreciated how quickly the AI produced visit plans, and suggested a government dashboard. **Learning:** people want convenient planning without searching many pages, and regional stakeholders need visibility. **Change:** the government dashboard was built.
+
+## 9. How this was built
+DHAFRA EYE was designed and directed by Rafa (GitHub: r4fa24). Development used AI coding tools. Lovable commits to this repository under the accounts "gpt-engineer-app[bot]" and "Lovable" when it applies my changes, and I also commit directly from my own account. Of the 23 commits in the history, 4 are from my account and the rest come from Lovable's accounts. I defined the product, user journey and features, directed every change, tested the result, gathered user feedback and made the changes that came from it. No other person contributed to this repository. The commit history is left intact so judges can see the project's development.
+
+## 10. Feasibility: a realistic pilot
+1. Start with selected destinations and experiences.
+2. Onboard a small group of verified local providers.
+3. Verify their information, products and contact details.
+4. Enable genuine enquiries.
+5. Introduce commercial integrations (UAE Pass, payments, operator booking) where appropriate.
+6. Measure provider discovery, enquiries, visits and repeat engagement.
+7. Expand using evidence and feedback.
+
+**Who runs it:** a regional tourism or municipal body, or a community organisation.  
+**What it costs:** ongoing costs are hosting, AI usage, storage, maintenance, content verification and provider onboarding. At pilot scale this is a standard web application on standard hosting with a managed database.  
+**Who benefits:** local providers (visibility and enquiries), young people (a stage for their skills), organisers (wider participation), visitors (easier planning) and regional planners (a clearer view of visitor activity).
+
+## 11. Intended impact 
+More visibility for local providers, more ways for young people to take part, easier access to heritage, and more reasons for visitors to explore beyond major festivals and return. In a pilot, this would be measured through provider views, enquiries, visits and repeat engagement. Today's dashboard figures are illustrative, and no economic impact has been measured.
+
+## 12. Roadmap
+1. **Live agentic Dhafra AI:** real business messaging, in-chat booking confirmation and real operator bookings, with the visitor confirming each step.
+2. Official UAE Pass sign-in, real payments and valid tickets.
+3. **Dhafra Lens across Al Dhafra:** the history behind any monument or traditional place, recognised from a camera photo or upload.
+4. Verified provider network, live Dhafra Pass redemption and a premium pass.
+5. Real data feeding the government dashboard.
+
+## 13. Response to the challenge
+DHAFRA EYE aims to transform the visitors who come to Al Dhafra into lasting opportunities for the people, businesses and communities of Al Dhafra.
