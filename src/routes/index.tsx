@@ -1,10 +1,169 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { t, useLang } from '../components/dhafra/i18n';
-import { ArrowUpRight, Compass, MapPin, Sparkles, Sun, Waves, Leaf, Landmark, ArrowRight } from 'lucide-react';
-import { images, destinations, pageHead } from '../components/dhafra/data';
-import { events } from '../components/dhafra/events-data';
-import { EventCard } from '../components/dhafra/events';
-import { businessProfiles as businesses } from '../components/dhafra/discovery-data';
-import { Card, SectionTitle, PassCard, Arrow } from '../components/dhafra/shared';
-export const Route=createFileRoute('/')({head:()=>pageHead('There’s more to discover',t('Discover the deserts, islands, wildlife and communities of Al Dhafra. One region. One platform. Endless discoveries.')),component:Index});
-function Index(){ useLang();return <main><section className="home-hero"><img className="hero-image" src={images.liwa} alt={t('Golden dunes and a palm oasis, inspired by Liwa and the Empty Quarter')} width="1792" height="1008" fetchPriority="high"/><div className="hero-shade"/><div className="hero-content"><p className="hero-eyebrow"><span/> {t('AL DHAFRA, ABU DHABI')}</p><h1>{t('There’s more')}<br/>{t('to')} <em>{t('discover.')}</em></h1><p>{t('Beyond the dunes. Beyond the expected.')}<br/>{t('A region of extraordinary places and everyday wonders.')}</p><Link to="/explore" className="button hero-button">{t('Explore Al Dhafra')} <Arrow/></Link></div><div className="hero-caption"><MapPin size={15}/><span>{t('Liwa · The Empty Quarter')}</span><span className="hero-caption-line"/> {t('A different world, closer than you think.')}</div></section><div className="discovery-strip"><div><Compass size={27}/><span>{t('Your next discovery starts here')}</span></div><Link to="/explore" search={{category:'Desert & dunes'}}><Sun size={18}/>{t('Desert & dunes')}</Link><Link to="/explore" search={{category:'Islands & beaches'}}><Waves size={18}/>{t('Islands & beaches')}</Link><Link to="/explore" search={{category:'Wildlife & nature'}}><Leaf size={18}/>{t('Wildlife & nature')}</Link><Link to="/explore" search={{category:'Heritage & culture'}}><Landmark size={18}/>{t('Heritage & culture')}</Link><Link to="/explore" className="strip-arrow" aria-label={t('Explore all destinations')}><Arrow/></Link></div><section className="container home-section"><SectionTitle eyebrow={t('A REGION, MANY WORLDS')} title={t('Find your kind of extraordinary.')} description={t('From the silence of the dunes to the rhythm of the coast. Where will you begin?')} to="/explore" action={t('All destinations')}/><div className="destination-feature-grid">{destinations.slice(0,3).map((d,i)=><Link to="/explore/$id" params={{id:d.id}} className={`destination-feature feature-${i}`} key={d.id}><img src={d.image} alt={t(d.name)} width="700" height="580" loading="lazy"/><div className="feature-overlay"/><div className="feature-content"><span>{i===0?t('THE DESERT'):i===1?t('THE WILD'):t('THE COAST')}</span><h3>{i===0?t('Liwa & the\nEmpty Quarter'):i===1?t('Sir Bani Yas Island'):t('Al Mirfa Coast')}</h3><p>{i===0?t('Lose yourself. Find something extraordinary.'):i===1?t('A walk on the wild side.'):t('Let the sea set the pace.')}</p></div><span className="feature-arrow"><ArrowUpRight size={20}/></span></Link>)}</div></section><section className="container events-section"><SectionTitle eyebrow={t('GOOD TIMES, GREAT MEMORIES')} title={t('What’s happening in Al Dhafra.')} to="/events" action={t('View all events')}/><div className="cards-grid">{events.filter(e=>e.featured||e.id==='liwa-dates-festival').map(e=><EventCard key={e.id} item={e}/>)}</div></section><section className="ai-feature container"><div className="ai-feature-copy"><p className="eyebrow"><Sparkles size={15}/> {t('YOUR CURIOSITY. OUR COMPASS.')}</p><h2>{t('A little local wisdom.')}<br/>{t('A journey that’s')} <em>{t('yours.')}</em></h2><p>{t('Desert adventure or island escape? A day or a long weekend?')}<br/>{t('Let Dhafra AI help you find your way.')}</p><Link to="/dhafra-ai" className="button primary">{t('Plan with Dhafra AI')} <Sparkles size={17}/></Link><small>{t('Explore an interactive sample itinerary.')}</small></div><div className="ai-preview"><div className="ai-preview-title"><Sparkles size={19}/> {t('Dhafra AI')}<span>{t('YOUR TRAVEL COMPANION')}</span></div><div className="sample-question">{t('“A quiet weekend with a little adventure?”')}</div><p>{t('I have just the journey in mind.')}</p><div className="mini-itinerary"><img src={images.liwa} width="68" height="58" loading="lazy" alt={t('Liwa dunes')}/><div><small>{t('DAY 01 · LIWA')}</small><strong>{t('Golden dunes & oasis trails')}</strong></div><ArrowUpRight size={17}/></div><div className="mini-itinerary"><img src={images.coast} width="68" height="58" loading="lazy" alt={t('Al Mirfa coast')}/><div><small>{t('DAY 02 · AL MIRFA')}</small><strong>{t('Sea breezes & slow mornings')}</strong></div><ArrowUpRight size={17}/></div><span className="demo-label">{t('Illustrative itinerary')}</span></div></section><section className="container home-section"><SectionTitle eyebrow={t('ROOTED HERE. READY TO BE DISCOVERED.')} title={t('Meet the heart of the region.')} description={t('Local flavours, skilled hands and stories worth knowing.')} to="/explore" action={t('Explore local businesses')}/><div className="cards-grid">{businesses.slice(0,3).map(b=><Card key={b.id} item={b}/>)}</div></section><section className="pass-feature container"><div><p className="eyebrow">{t('MORE DISCOVERIES. MORE POSSIBILITIES.')}</p><h2>{t('Your region.')}<br/>{t('Your Dhafra Pass.')}</h2><p>{t('A complimentary pass to a richer Al Dhafra experience.')}<br/>{t('Discover the proposed rewards, made for curious explorers.')}</p><Link to="/my-dhafra" className="text-link">{t('Discover Dhafra Pass')} <Arrow/></Link></div><PassCard/></section><section className="beyond-section"><img src={images.heritage} alt={t('Traditional Emirati heritage courtyard, illustrative photography')} width="1024" height="700" loading="lazy"/><div><p className="eyebrow">{t('BEYOND THE FESTIVAL')}</p><h2>{t('The celebrations end.')}<br/>{t('The discoveries don’t.')}</h2><p>{t('There’s a whole region waiting, all year round. Find the places, people and quieter moments that make Al Dhafra unforgettable.')}</p><Link to="/explore" className="button outline">{t('Keep discovering')} <Arrow/></Link></div></section></main>}
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Landmark, UserRound } from "lucide-react";
+
+import { BrandMark, TAGLINE } from "@/components/brand/brand";
+import { HERO_IMAGE } from "@/data/destination-images";
+import { LanguageSwitcher, t, useLang } from "@/components/dhafra/i18n";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "DHAFRA EYE — Visitor & Government Portal for Al Dhafra" },
+      {
+        name: "description",
+        content:
+          "Welcome to DHAFRA EYE. Discover Al Dhafra, explore opportunities and connect with the region through the Visitor and Government portals.",
+      },
+      { property: "og:title", content: "DHAFRA EYE — Visitor & Government Portal for Al Dhafra" },
+      {
+        property: "og:description",
+        content: "Discover Al Dhafra. Explore opportunities. Connect with the region.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Landing,
+});
+
+function Landing() {
+  useLang();
+  return (
+    <div className="portal-theme min-h-screen bg-background bg-dawn">
+      <main className="mx-auto flex min-h-screen max-w-6xl flex-col px-5 py-10 sm:px-8 sm:py-14">
+        <div className="flex justify-end">
+          <LanguageSwitcher />
+        </div>
+        <section className="flex flex-col items-center text-center">
+          <BrandMark priority className="w-56 sm:w-72 lg:w-80" />
+          <p className="mt-6 font-display text-4xl font-semibold tracking-[0.1em] sm:text-5xl">
+            DHAFRA EYE
+          </p>
+          <p
+            lang="ar"
+            dir="rtl"
+            className="mt-2 font-portal-arabic text-2xl text-foreground/80 sm:text-3xl"
+          >
+            عين الظفرة
+          </p>
+          <p className="eyebrow mt-5 text-amber">{t(TAGLINE)}</p>
+
+          <span className="mt-10 h-px w-16 bg-sand" aria-hidden />
+
+          <h1 className="mt-10 text-4xl font-semibold leading-tight sm:text-6xl">
+            {t("Welcome to DHAFRA EYE")}
+          </h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            {t("Discover Al Dhafra. Explore opportunities. Connect with the region.")}
+          </p>
+        </section>
+
+        <section
+          aria-label={t("Choose a portal")}
+          className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8"
+        >
+          <Link
+            to="/visitor/sign-in"
+            className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+          >
+            <div className="relative h-48 overflow-hidden sm:h-56">
+              <img
+                src={HERO_IMAGE}
+                alt={t("Golden dunes, date palms and a desert fort in Al Dhafra")}
+                width={1600}
+                height={900}
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <span className="absolute bottom-4 start-5 flex size-12 items-center justify-center rounded-full bg-ivory text-terracotta shadow-soft">
+                <UserRound className="size-5" />
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <p className="eyebrow text-terracotta">{t("For travellers")}</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{t("Visitor Portal")}</h2>
+              <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">
+                {t("Discover destinations, events and experiences across Al Dhafra.")}
+              </p>
+              <span className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-terracotta px-6 text-sm font-semibold text-ivory transition-colors group-hover:bg-terracotta/90">
+                {t("Enter Visitor Portal")}
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            to="/government/sign-in"
+            className="government-portal-card group flex flex-col overflow-hidden rounded-2xl bg-palm text-ivory shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+          >
+            <div className="relative h-48 overflow-hidden sm:h-56">
+              <InsightPattern />
+              <span className="absolute bottom-4 start-5 flex size-12 items-center justify-center rounded-full bg-sand text-charcoal shadow-soft">
+                <Landmark className="size-5" />
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <p className="eyebrow">{t("For regional stakeholders")}</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{t("Government Portal")}</h2>
+              <p className="mt-3 flex-1 leading-relaxed text-ivory/90">
+                {t("Access regional insights, visitor engagement and community impact.")}
+              </p>
+              <span className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-ivory px-6 text-sm font-semibold text-charcoal transition-colors group-hover:bg-sand">
+                {t("Enter Government Portal")}
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+        </section>
+
+        <footer className="mt-auto pt-14 text-center text-xs text-muted-foreground">
+          DHAFRA EYE · عين الظفرة · {t(TAGLINE)}
+        </footer>
+      </main>
+    </div>
+  );
+}
+
+/** Quiet dune-line and bar motif for the government card. */
+function InsightPattern() {
+  const bars = [38, 52, 44, 66, 58, 82, 74, 96, 88, 112, 104, 128];
+  return (
+    <svg
+      viewBox="0 0 480 220"
+      preserveAspectRatio="xMidYMid slice"
+      className="size-full"
+      aria-hidden
+    >
+      {[60, 96, 132, 168].map((y, i) => (
+        <path
+          key={y}
+          d={`M-10 ${y} C 90 ${y - 34}, 190 ${y + 26}, 290 ${y - 8} S 430 ${y - 26}, 500 ${y + 6}`}
+          fill="none"
+          className="stroke-sand"
+          strokeWidth={1}
+          opacity={0.22 + i * 0.06}
+        />
+      ))}
+      {bars.map((h, i) => (
+        <rect
+          key={i}
+          x={196 + i * 22}
+          y={196 - h}
+          width={10}
+          height={h}
+          rx={2}
+          className="fill-sand transition-opacity duration-500 group-hover:opacity-60"
+          opacity={0.18 + i * 0.03}
+        />
+      ))}
+      <path
+        d="M201 150 L223 138 L245 144 L267 122 L289 128 L311 104 L333 110 L355 88 L377 94 L399 70 L421 76 L443 54"
+        fill="none"
+        className="stroke-ivory"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={0.85}
+      />
+    </svg>
+  );
+}

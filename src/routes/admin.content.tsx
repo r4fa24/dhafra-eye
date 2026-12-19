@@ -1,19 +1,17 @@
 import { createFileRoute, useRouter } from '@tanstack/react-router';
-import { queryOptions, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { useState } from 'react';
 import { z } from 'zod';
 import { Eye, EyeOff, ImagePlus, Loader2, Pencil, Plus, X } from 'lucide-react';
+import { listingsQuery } from './__root';
 import { readListingData, seedCatalog, type ListingData, type ListingKind, type ListingRow } from '../components/dhafra/catalog-store';
 import { t, useLang } from '../components/dhafra/i18n';
-import { getAdminListings, saveListing, uploadListingImage } from '../lib/admin.functions';
-
-/** Shares the 'listings' key prefix so saving refreshes it together with the visitor catalogue. */
-const adminListingsQuery = queryOptions({ queryKey: ['listings', 'admin'], queryFn: () => getAdminListings(), staleTime: 0 });
+import { saveListing, uploadListingImage } from '../lib/admin.functions';
 
 export const Route = createFileRoute('/admin/content')({
   validateSearch: z.object({ kind: z.string().optional() }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(adminListingsQuery),
+  loader: ({ context }) => context.queryClient.ensureQueryData(listingsQuery),
   component: ContentManager,
 });
 
@@ -109,7 +107,7 @@ function Editor({ item, isNew, onClose }: { item: Item; isNew: boolean; onClose:
 
 function ContentManager() {
   useLang();
-  const { data: rows } = useSuspenseQuery(adminListingsQuery);
+  const { data: rows } = useSuspenseQuery(listingsQuery);
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const kind = (kinds.includes(search.kind as ListingKind) ? search.kind : 'business') as ListingKind;

@@ -16,13 +16,34 @@ import { Route as DhafraAiRouteImport } from './routes/dhafra-ai'
 import { Route as DhafraLensRouteImport } from './routes/dhafra-lens'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as GovernmentRouteImport } from './routes/government'
 import { Route as MyDhafraRouteImport } from './routes/my-dhafra'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminContentRouteImport } from './routes/admin.content'
 import { Route as EventsIdRouteImport } from './routes/events_.$id'
 import { Route as ExploreIdRouteImport } from './routes/explore_.$id'
+import { Route as GovernmentIndexRouteImport } from './routes/government.index'
+import { Route as GovernmentBusinessRouteImport } from './routes/government.business'
+import { Route as GovernmentCommunityRouteImport } from './routes/government.community'
+import { Route as GovernmentDestinationsRouteImport } from './routes/government.destinations'
+import { Route as GovernmentEventsRouteImport } from './routes/government.events'
+import { Route as GovernmentInsightsRouteImport } from './routes/government.insights'
+import { Route as GovernmentPassRouteImport } from './routes/government.pass'
+import { Route as GovernmentVisitorsRouteImport } from './routes/government.visitors'
+import { Route as GovernmentSignInRouteImport } from './routes/government_.sign-in'
+import { Route as VisitorIndexRouteImport } from './routes/visitor.index'
+import { Route as VisitorDhafraAiRouteImport } from './routes/visitor.dhafra-ai'
+import { Route as VisitorDhafraLensRouteImport } from './routes/visitor.dhafra-lens'
+import { Route as VisitorEventsRouteImport } from './routes/visitor.events'
+import { Route as VisitorExploreRouteImport } from './routes/visitor.explore'
+import { Route as VisitorMyDhafraRouteImport } from './routes/visitor.my-dhafra'
+import { Route as VisitorSignInRouteImport } from './routes/visitor_.sign-in'
 import { Route as ApiPublicListingImageRouteImport } from './routes/api/public/listing-image'
+import { Route as VisitorDhafraAiKhalasDemoRouteImport } from './routes/visitor.dhafra-ai_.khalas-demo'
+import { Route as VisitorEventsIdRouteImport } from './routes/visitor.events_.$id'
+import { Route as VisitorExploreIdRouteImport } from './routes/visitor.explore_.$id'
 import { Route as EventsIdActivitiesActivityIdRouteImport } from './routes/events_.$id_.activities.$activityId'
+import { Route as VisitorEventsIdActivitiesActivityIdRouteImport } from './routes/visitor.events_.$id_.activities.$activityId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -59,6 +80,11 @@ const ExploreRoute = ExploreRouteImport.update({
   path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GovernmentRoute = GovernmentRouteImport.update({
+  id: '/government',
+  path: '/government',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MyDhafraRoute = MyDhafraRouteImport.update({
   id: '/my-dhafra',
   path: '/my-dhafra',
@@ -84,15 +110,117 @@ const ExploreIdRoute = ExploreIdRouteImport.update({
   path: '/explore/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GovernmentIndexRoute = GovernmentIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentBusinessRoute = GovernmentBusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentCommunityRoute = GovernmentCommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentDestinationsRoute = GovernmentDestinationsRouteImport.update({
+  id: '/destinations',
+  path: '/destinations',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentEventsRoute = GovernmentEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentInsightsRoute = GovernmentInsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentPassRoute = GovernmentPassRouteImport.update({
+  id: '/pass',
+  path: '/pass',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentVisitorsRoute = GovernmentVisitorsRouteImport.update({
+  id: '/visitors',
+  path: '/visitors',
+  getParentRoute: () => GovernmentRoute,
+} as any)
+const GovernmentSignInRoute = GovernmentSignInRouteImport.update({
+  id: '/government_/sign-in',
+  path: '/government/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorIndexRoute = VisitorIndexRouteImport.update({
+  id: '/visitor/',
+  path: '/visitor/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorDhafraAiRoute = VisitorDhafraAiRouteImport.update({
+  id: '/visitor/dhafra-ai',
+  path: '/visitor/dhafra-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorDhafraLensRoute = VisitorDhafraLensRouteImport.update({
+  id: '/visitor/dhafra-lens',
+  path: '/visitor/dhafra-lens',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorEventsRoute = VisitorEventsRouteImport.update({
+  id: '/visitor/events',
+  path: '/visitor/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorExploreRoute = VisitorExploreRouteImport.update({
+  id: '/visitor/explore',
+  path: '/visitor/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorMyDhafraRoute = VisitorMyDhafraRouteImport.update({
+  id: '/visitor/my-dhafra',
+  path: '/visitor/my-dhafra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorSignInRoute = VisitorSignInRouteImport.update({
+  id: '/visitor_/sign-in',
+  path: '/visitor/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicListingImageRoute = ApiPublicListingImageRouteImport.update({
   id: '/api/public/listing-image',
   path: '/api/public/listing-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorDhafraAiKhalasDemoRoute =
+  VisitorDhafraAiKhalasDemoRouteImport.update({
+    id: '/visitor/dhafra-ai_/khalas-demo',
+    path: '/visitor/dhafra-ai/khalas-demo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VisitorEventsIdRoute = VisitorEventsIdRouteImport.update({
+  id: '/visitor/events_/$id',
+  path: '/visitor/events/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorExploreIdRoute = VisitorExploreIdRouteImport.update({
+  id: '/visitor/explore_/$id',
+  path: '/visitor/explore/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsIdActivitiesActivityIdRoute =
   EventsIdActivitiesActivityIdRouteImport.update({
     id: '/events_/$id_/activities/$activityId',
     path: '/events/$id/activities/$activityId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VisitorEventsIdActivitiesActivityIdRoute =
+  VisitorEventsIdActivitiesActivityIdRouteImport.update({
+    id: '/visitor/events_/$id_/activities/$activityId',
+    path: '/visitor/events/$id/activities/$activityId',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -104,13 +232,34 @@ export interface FileRoutesByFullPath {
   '/dhafra-lens': typeof DhafraLensRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
+  '/government': typeof GovernmentRouteWithChildren
   '/my-dhafra': typeof MyDhafraRoute
   '/admin/content': typeof AdminContentRoute
   '/events/$id': typeof EventsIdRoute
   '/explore/$id': typeof ExploreIdRoute
+  '/government/business': typeof GovernmentBusinessRoute
+  '/government/community': typeof GovernmentCommunityRoute
+  '/government/destinations': typeof GovernmentDestinationsRoute
+  '/government/events': typeof GovernmentEventsRoute
+  '/government/insights': typeof GovernmentInsightsRoute
+  '/government/pass': typeof GovernmentPassRoute
+  '/government/visitors': typeof GovernmentVisitorsRoute
+  '/government/sign-in': typeof GovernmentSignInRoute
+  '/visitor/dhafra-ai': typeof VisitorDhafraAiRoute
+  '/visitor/dhafra-lens': typeof VisitorDhafraLensRoute
+  '/visitor/events': typeof VisitorEventsRoute
+  '/visitor/explore': typeof VisitorExploreRoute
+  '/visitor/my-dhafra': typeof VisitorMyDhafraRoute
+  '/visitor/sign-in': typeof VisitorSignInRoute
   '/admin/': typeof AdminIndexRoute
+  '/government/': typeof GovernmentIndexRoute
+  '/visitor/': typeof VisitorIndexRoute
   '/api/public/listing-image': typeof ApiPublicListingImageRoute
+  '/visitor/dhafra-ai/khalas-demo': typeof VisitorDhafraAiKhalasDemoRoute
+  '/visitor/events/$id': typeof VisitorEventsIdRoute
+  '/visitor/explore/$id': typeof VisitorExploreIdRoute
   '/events/$id/activities/$activityId': typeof EventsIdActivitiesActivityIdRoute
+  '/visitor/events/$id/activities/$activityId': typeof VisitorEventsIdActivitiesActivityIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -123,9 +272,29 @@ export interface FileRoutesByTo {
   '/admin/content': typeof AdminContentRoute
   '/events/$id': typeof EventsIdRoute
   '/explore/$id': typeof ExploreIdRoute
+  '/government/business': typeof GovernmentBusinessRoute
+  '/government/community': typeof GovernmentCommunityRoute
+  '/government/destinations': typeof GovernmentDestinationsRoute
+  '/government/events': typeof GovernmentEventsRoute
+  '/government/insights': typeof GovernmentInsightsRoute
+  '/government/pass': typeof GovernmentPassRoute
+  '/government/visitors': typeof GovernmentVisitorsRoute
+  '/government/sign-in': typeof GovernmentSignInRoute
+  '/visitor/dhafra-ai': typeof VisitorDhafraAiRoute
+  '/visitor/dhafra-lens': typeof VisitorDhafraLensRoute
+  '/visitor/events': typeof VisitorEventsRoute
+  '/visitor/explore': typeof VisitorExploreRoute
+  '/visitor/my-dhafra': typeof VisitorMyDhafraRoute
+  '/visitor/sign-in': typeof VisitorSignInRoute
   '/admin': typeof AdminIndexRoute
+  '/government': typeof GovernmentIndexRoute
+  '/visitor': typeof VisitorIndexRoute
   '/api/public/listing-image': typeof ApiPublicListingImageRoute
+  '/visitor/dhafra-ai/khalas-demo': typeof VisitorDhafraAiKhalasDemoRoute
+  '/visitor/events/$id': typeof VisitorEventsIdRoute
+  '/visitor/explore/$id': typeof VisitorExploreIdRoute
   '/events/$id/activities/$activityId': typeof EventsIdActivitiesActivityIdRoute
+  '/visitor/events/$id/activities/$activityId': typeof VisitorEventsIdActivitiesActivityIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -136,13 +305,34 @@ export interface FileRoutesById {
   '/dhafra-lens': typeof DhafraLensRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
+  '/government': typeof GovernmentRouteWithChildren
   '/my-dhafra': typeof MyDhafraRoute
   '/admin/content': typeof AdminContentRoute
   '/events_/$id': typeof EventsIdRoute
   '/explore_/$id': typeof ExploreIdRoute
+  '/government/business': typeof GovernmentBusinessRoute
+  '/government/community': typeof GovernmentCommunityRoute
+  '/government/destinations': typeof GovernmentDestinationsRoute
+  '/government/events': typeof GovernmentEventsRoute
+  '/government/insights': typeof GovernmentInsightsRoute
+  '/government/pass': typeof GovernmentPassRoute
+  '/government/visitors': typeof GovernmentVisitorsRoute
+  '/government_/sign-in': typeof GovernmentSignInRoute
+  '/visitor/dhafra-ai': typeof VisitorDhafraAiRoute
+  '/visitor/dhafra-lens': typeof VisitorDhafraLensRoute
+  '/visitor/events': typeof VisitorEventsRoute
+  '/visitor/explore': typeof VisitorExploreRoute
+  '/visitor/my-dhafra': typeof VisitorMyDhafraRoute
+  '/visitor_/sign-in': typeof VisitorSignInRoute
   '/admin/': typeof AdminIndexRoute
+  '/government/': typeof GovernmentIndexRoute
+  '/visitor/': typeof VisitorIndexRoute
   '/api/public/listing-image': typeof ApiPublicListingImageRoute
+  '/visitor/dhafra-ai_/khalas-demo': typeof VisitorDhafraAiKhalasDemoRoute
+  '/visitor/events_/$id': typeof VisitorEventsIdRoute
+  '/visitor/explore_/$id': typeof VisitorExploreIdRoute
   '/events_/$id_/activities/$activityId': typeof EventsIdActivitiesActivityIdRoute
+  '/visitor/events_/$id_/activities/$activityId': typeof VisitorEventsIdActivitiesActivityIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -154,13 +344,34 @@ export interface FileRouteTypes {
     | '/dhafra-lens'
     | '/events'
     | '/explore'
+    | '/government'
     | '/my-dhafra'
     | '/admin/content'
     | '/events/$id'
     | '/explore/$id'
+    | '/government/business'
+    | '/government/community'
+    | '/government/destinations'
+    | '/government/events'
+    | '/government/insights'
+    | '/government/pass'
+    | '/government/visitors'
+    | '/government/sign-in'
+    | '/visitor/dhafra-ai'
+    | '/visitor/dhafra-lens'
+    | '/visitor/events'
+    | '/visitor/explore'
+    | '/visitor/my-dhafra'
+    | '/visitor/sign-in'
     | '/admin/'
+    | '/government/'
+    | '/visitor/'
     | '/api/public/listing-image'
+    | '/visitor/dhafra-ai/khalas-demo'
+    | '/visitor/events/$id'
+    | '/visitor/explore/$id'
     | '/events/$id/activities/$activityId'
+    | '/visitor/events/$id/activities/$activityId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -173,9 +384,29 @@ export interface FileRouteTypes {
     | '/admin/content'
     | '/events/$id'
     | '/explore/$id'
+    | '/government/business'
+    | '/government/community'
+    | '/government/destinations'
+    | '/government/events'
+    | '/government/insights'
+    | '/government/pass'
+    | '/government/visitors'
+    | '/government/sign-in'
+    | '/visitor/dhafra-ai'
+    | '/visitor/dhafra-lens'
+    | '/visitor/events'
+    | '/visitor/explore'
+    | '/visitor/my-dhafra'
+    | '/visitor/sign-in'
     | '/admin'
+    | '/government'
+    | '/visitor'
     | '/api/public/listing-image'
+    | '/visitor/dhafra-ai/khalas-demo'
+    | '/visitor/events/$id'
+    | '/visitor/explore/$id'
     | '/events/$id/activities/$activityId'
+    | '/visitor/events/$id/activities/$activityId'
   id:
     | '__root__'
     | '/'
@@ -185,13 +416,34 @@ export interface FileRouteTypes {
     | '/dhafra-lens'
     | '/events'
     | '/explore'
+    | '/government'
     | '/my-dhafra'
     | '/admin/content'
     | '/events_/$id'
     | '/explore_/$id'
+    | '/government/business'
+    | '/government/community'
+    | '/government/destinations'
+    | '/government/events'
+    | '/government/insights'
+    | '/government/pass'
+    | '/government/visitors'
+    | '/government_/sign-in'
+    | '/visitor/dhafra-ai'
+    | '/visitor/dhafra-lens'
+    | '/visitor/events'
+    | '/visitor/explore'
+    | '/visitor/my-dhafra'
+    | '/visitor_/sign-in'
     | '/admin/'
+    | '/government/'
+    | '/visitor/'
     | '/api/public/listing-image'
+    | '/visitor/dhafra-ai_/khalas-demo'
+    | '/visitor/events_/$id'
+    | '/visitor/explore_/$id'
     | '/events_/$id_/activities/$activityId'
+    | '/visitor/events_/$id_/activities/$activityId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -202,11 +454,24 @@ export interface RootRouteChildren {
   DhafraLensRoute: typeof DhafraLensRoute
   EventsRoute: typeof EventsRoute
   ExploreRoute: typeof ExploreRoute
+  GovernmentRoute: typeof GovernmentRouteWithChildren
   MyDhafraRoute: typeof MyDhafraRoute
   EventsIdRoute: typeof EventsIdRoute
   ExploreIdRoute: typeof ExploreIdRoute
+  GovernmentSignInRoute: typeof GovernmentSignInRoute
+  VisitorDhafraAiRoute: typeof VisitorDhafraAiRoute
+  VisitorDhafraLensRoute: typeof VisitorDhafraLensRoute
+  VisitorEventsRoute: typeof VisitorEventsRoute
+  VisitorExploreRoute: typeof VisitorExploreRoute
+  VisitorMyDhafraRoute: typeof VisitorMyDhafraRoute
+  VisitorSignInRoute: typeof VisitorSignInRoute
+  VisitorIndexRoute: typeof VisitorIndexRoute
   ApiPublicListingImageRoute: typeof ApiPublicListingImageRoute
+  VisitorDhafraAiKhalasDemoRoute: typeof VisitorDhafraAiKhalasDemoRoute
+  VisitorEventsIdRoute: typeof VisitorEventsIdRoute
+  VisitorExploreIdRoute: typeof VisitorExploreIdRoute
   EventsIdActivitiesActivityIdRoute: typeof EventsIdActivitiesActivityIdRoute
+  VisitorEventsIdActivitiesActivityIdRoute: typeof VisitorEventsIdActivitiesActivityIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -260,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/government': {
+      id: '/government'
+      path: '/government'
+      fullPath: '/government'
+      preLoaderRoute: typeof GovernmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/my-dhafra': {
       id: '/my-dhafra'
       path: '/my-dhafra'
@@ -295,6 +567,118 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExploreIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/government/': {
+      id: '/government/'
+      path: '/'
+      fullPath: '/government/'
+      preLoaderRoute: typeof GovernmentIndexRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government/business': {
+      id: '/government/business'
+      path: '/business'
+      fullPath: '/government/business'
+      preLoaderRoute: typeof GovernmentBusinessRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government/community': {
+      id: '/government/community'
+      path: '/community'
+      fullPath: '/government/community'
+      preLoaderRoute: typeof GovernmentCommunityRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government/destinations': {
+      id: '/government/destinations'
+      path: '/destinations'
+      fullPath: '/government/destinations'
+      preLoaderRoute: typeof GovernmentDestinationsRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government/events': {
+      id: '/government/events'
+      path: '/events'
+      fullPath: '/government/events'
+      preLoaderRoute: typeof GovernmentEventsRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government/insights': {
+      id: '/government/insights'
+      path: '/insights'
+      fullPath: '/government/insights'
+      preLoaderRoute: typeof GovernmentInsightsRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government/pass': {
+      id: '/government/pass'
+      path: '/pass'
+      fullPath: '/government/pass'
+      preLoaderRoute: typeof GovernmentPassRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government/visitors': {
+      id: '/government/visitors'
+      path: '/visitors'
+      fullPath: '/government/visitors'
+      preLoaderRoute: typeof GovernmentVisitorsRouteImport
+      parentRoute: typeof GovernmentRoute
+    }
+    '/government_/sign-in': {
+      id: '/government_/sign-in'
+      path: '/government/sign-in'
+      fullPath: '/government/sign-in'
+      preLoaderRoute: typeof GovernmentSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/': {
+      id: '/visitor/'
+      path: '/visitor'
+      fullPath: '/visitor/'
+      preLoaderRoute: typeof VisitorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/dhafra-ai': {
+      id: '/visitor/dhafra-ai'
+      path: '/visitor/dhafra-ai'
+      fullPath: '/visitor/dhafra-ai'
+      preLoaderRoute: typeof VisitorDhafraAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/dhafra-lens': {
+      id: '/visitor/dhafra-lens'
+      path: '/visitor/dhafra-lens'
+      fullPath: '/visitor/dhafra-lens'
+      preLoaderRoute: typeof VisitorDhafraLensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/events': {
+      id: '/visitor/events'
+      path: '/visitor/events'
+      fullPath: '/visitor/events'
+      preLoaderRoute: typeof VisitorEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/explore': {
+      id: '/visitor/explore'
+      path: '/visitor/explore'
+      fullPath: '/visitor/explore'
+      preLoaderRoute: typeof VisitorExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/my-dhafra': {
+      id: '/visitor/my-dhafra'
+      path: '/visitor/my-dhafra'
+      fullPath: '/visitor/my-dhafra'
+      preLoaderRoute: typeof VisitorMyDhafraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor_/sign-in': {
+      id: '/visitor_/sign-in'
+      path: '/visitor/sign-in'
+      fullPath: '/visitor/sign-in'
+      preLoaderRoute: typeof VisitorSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/listing-image': {
       id: '/api/public/listing-image'
       path: '/api/public/listing-image'
@@ -302,11 +686,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicListingImageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visitor/dhafra-ai_/khalas-demo': {
+      id: '/visitor/dhafra-ai_/khalas-demo'
+      path: '/visitor/dhafra-ai/khalas-demo'
+      fullPath: '/visitor/dhafra-ai/khalas-demo'
+      preLoaderRoute: typeof VisitorDhafraAiKhalasDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/events_/$id': {
+      id: '/visitor/events_/$id'
+      path: '/visitor/events/$id'
+      fullPath: '/visitor/events/$id'
+      preLoaderRoute: typeof VisitorEventsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/explore_/$id': {
+      id: '/visitor/explore_/$id'
+      path: '/visitor/explore/$id'
+      fullPath: '/visitor/explore/$id'
+      preLoaderRoute: typeof VisitorExploreIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events_/$id_/activities/$activityId': {
       id: '/events_/$id_/activities/$activityId'
       path: '/events/$id/activities/$activityId'
       fullPath: '/events/$id/activities/$activityId'
       preLoaderRoute: typeof EventsIdActivitiesActivityIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor/events_/$id_/activities/$activityId': {
+      id: '/visitor/events_/$id_/activities/$activityId'
+      path: '/visitor/events/$id/activities/$activityId'
+      fullPath: '/visitor/events/$id/activities/$activityId'
+      preLoaderRoute: typeof VisitorEventsIdActivitiesActivityIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -324,6 +736,32 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface GovernmentRouteChildren {
+  GovernmentBusinessRoute: typeof GovernmentBusinessRoute
+  GovernmentCommunityRoute: typeof GovernmentCommunityRoute
+  GovernmentDestinationsRoute: typeof GovernmentDestinationsRoute
+  GovernmentEventsRoute: typeof GovernmentEventsRoute
+  GovernmentInsightsRoute: typeof GovernmentInsightsRoute
+  GovernmentPassRoute: typeof GovernmentPassRoute
+  GovernmentVisitorsRoute: typeof GovernmentVisitorsRoute
+  GovernmentIndexRoute: typeof GovernmentIndexRoute
+}
+
+const GovernmentRouteChildren: GovernmentRouteChildren = {
+  GovernmentBusinessRoute: GovernmentBusinessRoute,
+  GovernmentCommunityRoute: GovernmentCommunityRoute,
+  GovernmentDestinationsRoute: GovernmentDestinationsRoute,
+  GovernmentEventsRoute: GovernmentEventsRoute,
+  GovernmentInsightsRoute: GovernmentInsightsRoute,
+  GovernmentPassRoute: GovernmentPassRoute,
+  GovernmentVisitorsRoute: GovernmentVisitorsRoute,
+  GovernmentIndexRoute: GovernmentIndexRoute,
+}
+
+const GovernmentRouteWithChildren = GovernmentRoute._addFileChildren(
+  GovernmentRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -332,11 +770,25 @@ const rootRouteChildren: RootRouteChildren = {
   DhafraLensRoute: DhafraLensRoute,
   EventsRoute: EventsRoute,
   ExploreRoute: ExploreRoute,
+  GovernmentRoute: GovernmentRouteWithChildren,
   MyDhafraRoute: MyDhafraRoute,
   EventsIdRoute: EventsIdRoute,
   ExploreIdRoute: ExploreIdRoute,
+  GovernmentSignInRoute: GovernmentSignInRoute,
+  VisitorDhafraAiRoute: VisitorDhafraAiRoute,
+  VisitorDhafraLensRoute: VisitorDhafraLensRoute,
+  VisitorEventsRoute: VisitorEventsRoute,
+  VisitorExploreRoute: VisitorExploreRoute,
+  VisitorMyDhafraRoute: VisitorMyDhafraRoute,
+  VisitorSignInRoute: VisitorSignInRoute,
+  VisitorIndexRoute: VisitorIndexRoute,
   ApiPublicListingImageRoute: ApiPublicListingImageRoute,
+  VisitorDhafraAiKhalasDemoRoute: VisitorDhafraAiKhalasDemoRoute,
+  VisitorEventsIdRoute: VisitorEventsIdRoute,
+  VisitorExploreIdRoute: VisitorExploreIdRoute,
   EventsIdActivitiesActivityIdRoute: EventsIdActivitiesActivityIdRoute,
+  VisitorEventsIdActivitiesActivityIdRoute:
+    VisitorEventsIdActivitiesActivityIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

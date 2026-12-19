@@ -19,7 +19,11 @@ import { getListings } from "../lib/listings.functions";
 import { queryOptions } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
 
-export const listingsQuery = queryOptions({ queryKey: ["listings"], queryFn: () => getListings(), staleTime: 30_000 });
+export const listingsQuery = queryOptions({
+  queryKey: ["listings"],
+  queryFn: () => getListings(),
+  staleTime: 30_000,
+});
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -86,7 +90,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   beforeLoad: async ({ context }) => {
     const rows = await context.queryClient.ensureQueryData(listingsQuery).catch(() => []);
     applyListings(rows);
-    const lang = await context.queryClient.ensureQueryData({ queryKey: ["lang-preference"], queryFn: () => getLangPreference(), staleTime: Infinity }).catch(() => "en" as const);
+    const lang = await context.queryClient
+      .ensureQueryData({
+        queryKey: ["lang-preference"],
+        queryFn: () => getLangPreference(),
+        staleTime: Infinity,
+      })
+      .catch(() => "en" as const);
     if (typeof window === "undefined") setRenderLang(lang);
     return { lang };
   },
@@ -98,21 +108,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "DHAFRA EYE" },
-      { name: "description", content: "One region. One platform. Endless discoveries. Discover Al Dhafra." },
+      {
+        name: "description",
+        content: "One region. One platform. Endless discoveries. Discover Al Dhafra.",
+      },
       { name: "author", content: "DHAFRA EYE" },
       { property: "og:title", content: "DHAFRA EYE" },
-      { property: "og:description", content: "One region. One platform. Endless discoveries. Discover Al Dhafra." },
+      {
+        property: "og:description",
+        content: "One region. One platform. Endless discoveries. Discover Al Dhafra.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" },
+      { rel: "icon", href: "/portal-favicon.png", type: "image/png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;450;500;550;600;650;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -138,12 +162,26 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient, lang } = Route.useRouteContext();
-  const isAdmin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isVisitor = pathname.startsWith("/visitor") && !pathname.startsWith("/visitor/sign-in");
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <LanguageProvider initialLang={lang}><DemoProvider>{isAdmin ? <Outlet /> : <><Header /><Outlet /><Footer /></>}<ClientReady /></DemoProvider></LanguageProvider>
+      <LanguageProvider initialLang={lang}>
+        <DemoProvider>
+          {isVisitor ? (
+            <>
+              <Header />
+              <Outlet />
+              <Footer />
+            </>
+          ) : (
+            <Outlet />
+          )}
+          <ClientReady />
+        </DemoProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
